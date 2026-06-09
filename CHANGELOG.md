@@ -1,0 +1,85 @@
+# CHANGELOG — LEDs One Stock & Remap (OSPM)
+
+> Milestone log for requirement **REQ-01**, deliverables **D01–D09**
+> (27 May 2026 – 08 June 2026). Each entry corresponds to a day-wise evidence
+> record in [`docs/evidence/`](docs/evidence/). Format loosely follows
+> [Keep a Changelog](https://keepachangelog.com/). Dates are absolute.
+
+---
+
+## [D09] — 2026-06-08 — Remap logic + parent-SKU selection + UI polish
+- **Added** same-holder hard rule in the siblings CTE — 13 cross-holder remap
+  suggestions eliminated (→ 0).
+- **Added** 3-level parts-count priority (P1 same base_sku+parts, P2 same parts,
+  P3 any sibling) so a parts=1 lamp no longer gets a parts=3 combo suggestion.
+- **Changed** `amazon_variants` dedup to a score tuple
+  `(site_rank, -same_parts_single_unit_count, has_color, has_parent)` — UK beats
+  Ireland; multi-pack SKUs excluded from family-size count; non-NULL parent preferred.
+- **Added** full product-name tooltip and improved metrics-card styling.
+- **Added** `README.md` (project documentation).
+- Evidence: [`docs/evidence/2026-06-08__sarujanan__ospm__REQ-01-D09.md`](docs/evidence/2026-06-08__sarujanan__ospm__REQ-01-D09.md)
+
+## [D08] — 2026-06-05 — NULL mapped_sku fix + sync performance + verification
+- **Changed** `sync_ebay_product_titles()` and `sync_amazon_variants()` to the
+  two-query split pattern (no COALESCE/CASE on indexed columns) — restores MySQL
+  index use on 33k–45k-row tables.
+- **Fixed** `remap_suggestions()` to return real `MAX(synced_at)` instead of
+  `datetime.utcnow()` — remap stale detection now fires correctly.
+- **Fixed** `sendChat()` double `loadAllSummary()` call.
+- **Verified** all four files line-by-line (post-change review tables).
+- Evidence: `docs/evidence/2026-06-05__sarujanan__ospm__REQ-01-D08.md`
+
+## [D07] — 2026-06-04 — SKU coverage audit + performance hardening + UI stability
+- **Fixed** stale detection to use real server `synced_at`; F5 forces fresh fetch,
+  navigation restores sessionStorage.
+- **Changed** sync sequence so `dashboard_cache` lands at ~66s (was 156s).
+- **Investigated** NULL-`mapped_sku` products invisible on dashboard (effective_sku
+  fallback designed here, completed in D08). SKUs 3,608 → 5,732.
+- Status: IN_PROGRESS, closed by D08.
+- Evidence: `docs/evidence/2026-06-04__sarujanan__ospm__REQ-01-D07.md`
+
+## [D06] — 2026-06-03 — Performance optimisation + Cloudflare fix + nav state
+- **Changed** Cloudflare-tunnel dashboard load from ~4 min → ~1.3 s: gzip
+  (compresslevel 6, ~87% reduction), `ThreadedConnectionPool(2,10)`, active-only
+  marketplace load, combined `/api/all-summary`, lightweight `/api/remap-summary`.
+- **Added** `sort_order SMALLINT` + composite index `idx_dc_loc_sort` — index-covered sort.
+- **Added** sessionStorage cross-page cache + remap state restore + progressive rendering.
+- Evidence: `docs/evidence/2026-06-03__sarujanan__ospm__REQ-01-D06.md`
+
+## [D05] — 2026-06-02 — Title localisation + scroll UX + holder navigation
+- **Added** master+display two-table pattern (`ebay_products` +
+  `ebay_product_titles`) with `LEFT JOIN`+`COALESCE` — localisation never drops counts.
+- **Added** sticky first/last remap columns; per-location critical badges.
+- **Added** dashboard `?holder=` / `?marketplace=` URL pre-selection.
+- Evidence: `docs/evidence/2026-06-02__sarujanan__ospm__REQ-01-D05.md`
+
+## [D04] — 2026-06-01 — Remap correctness
+- **Changed** remap sectioning to use `dashboard_status` (not `current_stock===0`).
+- **Changed** `amazon_variants` join INNER → LEFT so no CRITICAL SKU is dropped
+  (shows `NO_ALTERNATIVE`); added `IS NOT NULL` parent guard.
+- **Removed** LOW status from remap (business rule: remap is a CRITICAL-only response).
+- Evidence: `docs/evidence/2026-06-01__sarujanan__ospm__REQ-01-D04.md`
+
+## [D03] — 2026-05-29 — Product detail card + full data sync
+- **Added** `product_detail_card.py` (landscape comparison page).
+- **Extended** `ebay_products` 4 → 12 columns; added `product_bullet_points`,
+  `product_sub_images` (linked via `ebay_products.id = bullet_points.product_id`).
+- **Changed** web layer to PostgreSQL-only reads (removed direct MySQL from remap).
+- Evidence: `docs/evidence/2026-05-29__sarujanan__ospm__REQ-01-D03.md`
+
+## [D02] — 2026-05-28 — Remap engine v1 + data-quality fixes
+- **Added** `remap_server.py`, `amazon_variants` table, multi-CTE `REMAP_QUERY`.
+- **Fixed** duplicate remap rows (e.g. ENC5693 ×8) — dedup to one row per
+  `mapped_sku` at both sync and query (`DISTINCT ON`) levels.
+- Evidence: `docs/evidence/2026-05-28__sarujanan__ospm__REQ-01-D02.md`
+
+## [D01] — 2026-05-27 — Stabilisation + system migration
+- **Fixed** wrong source tables — SKU count 42,505 → ~3,588
+  (`inv_final_stock` → `centralizer.location_wise_inv_stock`; corrected order-item
+  columns; MySQL `ph_cate_products` holder mapping over Excel).
+- **Migrated** to `/opt/openclaw/stock_level/`, systemd unit, OpenClaw cron (every 20 min).
+- Evidence: `docs/evidence/2026-05-27__sarujanan__ospm__REQ-01-D01.md`
+
+---
+
+_Maintainer: G. Sarujanan — LEDs One Operations. Project code: `ospm`._

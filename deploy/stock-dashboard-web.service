@@ -1,0 +1,20 @@
+# systemd unit for the OSPM Flask dashboard.
+# Reconstructed from D01 evidence (ExecStart path + DASHBOARD_CONFIG env).
+# Install: sudo cp deploy/stock-dashboard-web.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now stock-dashboard-web
+# NOTE: paths target the LIVE deploy dir /opt/openclaw/stock_level/, not this repo.
+
+[Unit]
+Description=LEDs One OSPM Stock Dashboard (Flask, port 8080)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/openclaw/stock_level/scripts
+Environment=DASHBOARD_CONFIG=/opt/openclaw/stock_level/config/stock_dashboard.yaml
+ExecStart=/opt/openclaw/venv/bin/python3 /opt/openclaw/stock_level/scripts/dashboard_server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
