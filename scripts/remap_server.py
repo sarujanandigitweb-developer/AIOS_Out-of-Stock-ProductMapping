@@ -99,7 +99,6 @@ MIN_ALT_STOCK          = 10  # alternative must have stock > 10
 REMAP_QUERY = """
 WITH
 -- Step 1: Stock per SKU for the selected location only
--- TRIM handles MySQL CHAR padding (e.g. "IMWW " → "IMWW")
 loc_stock AS (
     SELECT TRIM(sku)  AS sku,
            SUM(stock) AS total_stock
@@ -108,8 +107,7 @@ loc_stock AS (
     GROUP  BY TRIM(sku)
 ),
 
--- Step 2: Sales velocity per SKU — exact same waterfall as dashboard_server.py
--- sold_7d/14d/30d from the last 30 days of orders
+-- Step 2: Sales velocity per SKU
 velocity AS (
     SELECT
         TRIM(oii.sku)                                               AS sku,
@@ -123,8 +121,7 @@ velocity AS (
     GROUP BY TRIM(oii.sku)
 ),
 
--- Step 3: Compute avg_per_day using waterfall, then days_remaining
--- Matches compute_velocity() and compute_status() in dashboard_server.py exactly
+-- Step 3: Compute status — exact match with dashboard_server.py
 sku_status AS (
     SELECT
         ls.sku,
@@ -132,14 +129,12 @@ sku_status AS (
         COALESCE(v.sold_7d,  0)                                    AS sold_7d,
         COALESCE(v.sold_14d, 0)                                    AS sold_14d,
         COALESCE(v.sold_30d, 0)                                    AS sold_30d,
-        -- Velocity waterfall (same as compute_velocity)
         CASE
             WHEN COALESCE(v.sold_7d,  0) >= 7 THEN ROUND(COALESCE(v.sold_7d,  0)::numeric / 7,  2)
             WHEN COALESCE(v.sold_14d, 0) >= 7 THEN ROUND(COALESCE(v.sold_14d, 0)::numeric / 14, 2)
             WHEN COALESCE(v.sold_30d, 0) >= 7 THEN ROUND(COALESCE(v.sold_30d, 0)::numeric / 30, 2)
             ELSE 0
         END                                                        AS avg_per_day,
-        -- Status (same as compute_status)
         CASE
             WHEN COALESCE(v.sold_7d,0)<7 AND COALESCE(v.sold_14d,0)<7
                  AND COALESCE(v.sold_30d,0)<7 THEN 'NO DATA'
@@ -168,7 +163,7 @@ sku_status AS (
     LEFT JOIN velocity v ON v.sku = ls.sku
 ),
 
--- Step 4: Deduplicated amazon_variants — one row per mapped_sku
+-- Step 4: Deduplicated amazon_variants
 av_deduped AS (
     SELECT DISTINCT ON (mapped_sku)
            mapped_sku,
@@ -185,10 +180,7 @@ av_deduped AS (
               (asin  IS NULL OR asin  = '') ASC
 ),
 
--- Step 5: OOS SKUs — only CRITICAL status (same as dashboard definition)
--- Also includes stock=0 NO DATA products (genuinely empty, no sales history)
--- Title priority: selected location → UK → US → global (ep.title)
--- NULLIF(...,'') treats empty string same as NULL so fallback chain works correctly
+-- Step 5: OOS SKUs
 oos AS (
     SELECT DISTINCT ON (ss.sku)
         ss.sku,
@@ -200,15 +192,32 @@ oos AS (
         av.color,
         pm.holder_name,
         COALESCE(
-            NULLIF(TRIM(ept_loc.title), ''),
-            NULLIF(TRIM(ept_uk.title),  ''),
-            NULLIF(TRIM(ept_us.title),  ''),
-            ep.title
+            NULLIF(TRIM(ept_loc.title),   ''),
+            NULLIF(TRIM(ept_uk.title),    ''),
+            NULLIF(TRIM(ept_us.title),    ''),
+            NULLIF(TRIM(ep.title),        ''),
+            NULLIF(TRIM(dc_oos.product_name), ''),
+            -- Last resort: borrow title from a color-variant SKU in ebay_product_titles (UK)
+            -- Handles SKUs like PLWERR which have no listing but PLWERR+PHNW1RRR does
+            (SELECT NULLIF(TRIM(ept_borrow.title), '')
+             FROM ebay_product_titles ept_borrow
+             WHERE ept_borrow.site = 'UK'
+               AND ept_borrow.mapped_sku != ss.sku
+               AND (
+                   -- Same base: SKU starts with same prefix (first component base)
+                   SPLIT_PART(ept_borrow.mapped_sku, '+', 1) LIKE
+                     SUBSTRING(SPLIT_PART(ss.sku, '+', 1), 1, LENGTH(SPLIT_PART(ss.sku, '+', 1))-2) || '%%'
+               )
+             ORDER BY LENGTH(ept_borrow.title) DESC
+             LIMIT 1
+            )
         )                       AS product_name
     FROM   sku_status           ss
     LEFT JOIN   av_deduped      av     ON av.mapped_sku  = ss.sku
     JOIN   ph_mapping           pm     ON pm.mapped_sku  = ss.sku
     LEFT JOIN ebay_products     ep     ON ep.mapped_sku  = ss.sku
+    JOIN   dashboard_cache   dc_oos ON dc_oos.sku     = ss.sku
+                                      AND dc_oos.location = %(location)s
     LEFT JOIN ebay_product_titles ept_loc
                                        ON ept_loc.mapped_sku = ss.sku
                                       AND ept_loc.site       = %(location)s
@@ -226,13 +235,115 @@ oos AS (
     ORDER  BY ss.sku
 ),
 
--- Step 6: Sibling SKUs — others under same parent_sku with enough stock
--- Compute base_sku (first segment before +) and parts count for type matching:
---   base_sku: SPLIT_PART(sku,'+',1) → PLTEBC, PLTERR, PLTEBS, PLWEFBC
---   parts=1 → simple (PLTEBC)
---   parts=2 → with accessory (PLTEBC+WCWYBM)
---   parts=3 → with accessory+bulb (PLTEBC+WCWYBM+ICST64E27)
--- Title priority: selected location → UK → US → global (ep.title)
+-- ─────────────────────────────────────────────────────────────────────────────
+-- P0: COLOR-BASED matching (Sir's method — NO parent_sku needed)
+-- Logic:
+--   1. Split OOS SKU by + into components: CRSF100BC+PLTDBC → [CRSF100BC, PLTDBC]
+--   2. Extract color = last 2 chars of each component (if uppercase alpha)
+--   3. Extract base = component minus last 2 chars
+--   4. Find dashboard SKUs with:
+--      - same number of components
+--      - same base for every component
+--      - at least one component has a color
+--      - color differs (it's a real color variant)
+--      - same holder, stock > threshold
+-- Uses REGEXP_REPLACE to strip 2-char uppercase color suffix from each component
+-- Base signature: CRSF100BC+PLTDBC → CRSF100+PLTD
+--                 PLTEBC+ICST64E27 → PLTE+ICST64E27 (no color on ICST64E27)
+-- ─────────────────────────────────────────────────────────────────────────────
+p0_candidates AS (
+    SELECT
+        o.sku                                                        AS oos_sku,
+        ls2.sku                                                      AS variant_sku,
+        ls2.total_stock                                              AS variant_stock,
+        COALESCE(av2.color, '')                                     AS variant_color,
+        COALESCE(av2.asin,  '')                                     AS variant_asin,
+        COALESCE(
+            NULLIF(TRIM(ept_loc2.title), ''),
+            NULLIF(TRIM(ept_uk2.title),  ''),
+            NULLIF(TRIM(ept_us2.title),  ''),
+            NULLIF(TRIM(ep2.title),      ''),
+            dc2.product_name
+        )                                                            AS variant_name,
+        ROW_NUMBER() OVER (
+            PARTITION BY o.sku
+            ORDER BY
+                -- Prefer same parts count as OOS SKU
+                ABS(ARRAY_LENGTH(STRING_TO_ARRAY(ls2.sku,'+'),1)
+                  - ARRAY_LENGTH(STRING_TO_ARRAY(o.sku,'+'),1)) ASC,
+                ls2.total_stock DESC
+        )                                                            AS rn
+    FROM oos o
+    -- All dashboard SKUs for same location with enough stock
+    JOIN loc_stock ls2
+        ON ls2.sku        != o.sku
+       AND ls2.total_stock >  %(min_alt_stock)s
+    -- Same holder only
+    JOIN ph_mapping pm2
+        ON pm2.mapped_sku  = ls2.sku
+       AND pm2.holder_name = o.holder_name
+    LEFT JOIN av_deduped av2      ON av2.mapped_sku   = ls2.sku
+    LEFT JOIN ebay_products ep2   ON ep2.mapped_sku   = ls2.sku
+    LEFT JOIN dashboard_cache dc2 ON dc2.sku           = ls2.sku
+                                  AND dc2.location      = %(location)s
+    LEFT JOIN ebay_product_titles ept_loc2
+        ON ept_loc2.mapped_sku = ls2.sku AND ept_loc2.site = %(location)s
+    LEFT JOIN ebay_product_titles ept_uk2
+        ON ept_uk2.mapped_sku  = ls2.sku AND ept_uk2.site  = 'UK'
+    LEFT JOIN ebay_product_titles ept_us2
+        ON ept_us2.mapped_sku  = ls2.sku AND ept_us2.site  = 'US'
+    WHERE
+        -- Same number of components (parts count)
+        ARRAY_LENGTH(STRING_TO_ARRAY(ls2.sku, '+'), 1)
+      = ARRAY_LENGTH(STRING_TO_ARRAY(o.sku,   '+'), 1)
+        -- Same base signature:
+        -- Strip last 2 chars from each component IF they are uppercase alpha (color code)
+        -- CRSF100BC+PLTDBC → CRSF100+PLTD
+        -- PLTEBC+ICST64E27 → PLTE+ICST64E27 (27 not alpha → preserved)
+        -- Uses ARRAY_AGG + UNNEST to process each component individually
+      AND (
+        SELECT STRING_AGG(
+            CASE
+                WHEN LENGTH(x) >= 3
+                 AND SUBSTRING(x FROM LENGTH(x)-1) ~ '^[A-Z]{2}$'
+                THEN SUBSTRING(x FROM 1 FOR LENGTH(x)-2)
+                ELSE x
+            END,
+            '+' ORDER BY ord
+        )
+        FROM UNNEST(STRING_TO_ARRAY(ls2.sku, '+')) WITH ORDINALITY AS t(x, ord)
+      ) = (
+        SELECT STRING_AGG(
+            CASE
+                WHEN LENGTH(x) >= 3
+                 AND SUBSTRING(x FROM LENGTH(x)-1) ~ '^[A-Z]{2}$'
+                THEN SUBSTRING(x FROM 1 FOR LENGTH(x)-2)
+                ELSE x
+            END,
+            '+' ORDER BY ord
+        )
+        FROM UNNEST(STRING_TO_ARRAY(o.sku, '+')) WITH ORDINALITY AS t(x, ord)
+      )
+        -- Must not be the same SKU
+      AND ls2.sku != o.sku
+        -- OOS SKU must have at least one color component (avoid matching non-color SKUs)
+      AND (
+        SELECT BOOL_OR(
+            LENGTH(x) >= 3
+            AND SUBSTRING(x FROM LENGTH(x)-1) ~ '^[A-Z]{2}$'
+        )
+        FROM UNNEST(STRING_TO_ARRAY(o.sku, '+')) AS t(x)
+      )
+),
+best_color_variant AS (
+    SELECT * FROM p0_candidates WHERE rn = 1
+),
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- OLD LOGIC: P1/P2/P3 — parent_sku based (preserved fully)
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- Sibling SKUs under same parent_sku, same holder
 siblings AS (
     SELECT DISTINCT ON (av.mapped_sku)
         av.mapped_sku                                                    AS sibling_sku,
@@ -240,8 +351,8 @@ siblings AS (
         av.color                                                         AS sibling_color,
         av.asin                                                          AS sibling_asin,
         ls.total_stock                                                   AS sibling_stock,
-        SPLIT_PART(av.mapped_sku, '+', 1)                                AS sibling_base,
-        ARRAY_LENGTH(STRING_TO_ARRAY(av.mapped_sku, '+'), 1)             AS sibling_parts,
+        SPLIT_PART(av.mapped_sku, '+', 1)                              AS sibling_base,
+        ARRAY_LENGTH(STRING_TO_ARRAY(av.mapped_sku, '+'), 1)           AS sibling_parts,
         COALESCE(
             NULLIF(TRIM(ept_loc.title), ''),
             NULLIF(TRIM(ept_uk.title),  ''),
@@ -250,6 +361,9 @@ siblings AS (
         )                                                                AS sibling_name
     FROM   av_deduped           av
     JOIN   loc_stock            ls     ON ls.sku         = av.mapped_sku
+    JOIN   ph_mapping           pm_sib ON pm_sib.mapped_sku = av.mapped_sku
+    JOIN   oos                  o_ref  ON o_ref.parent_sku  = av.parent_sku
+                                      AND pm_sib.holder_name = o_ref.holder_name
     LEFT JOIN ebay_products     ep     ON ep.mapped_sku  = av.mapped_sku
     LEFT JOIN ebay_product_titles ept_loc
                                        ON ept_loc.mapped_sku = av.mapped_sku
@@ -263,11 +377,6 @@ siblings AS (
     WHERE  ls.total_stock      >  %(min_alt_stock)s
     ORDER  BY av.mapped_sku, ls.total_stock DESC
 ),
-
--- Step 7: Three-level priority sibling selection
--- Priority 1: same base_sku + same parts (e.g. PLTEBC parts=1 → another PLTEBC parts=1)
--- Priority 2: different base_sku + same parts (e.g. PLTEBC parts=1 → PLTERR parts=1)
--- Priority 3: any sibling with stock (last resort fallback)
 best_same_base_parts AS (
     SELECT DISTINCT ON (parent_sku, sibling_base, sibling_parts)
            parent_sku, sibling_base, sibling_parts,
@@ -290,7 +399,13 @@ best_any AS (
     ORDER  BY parent_sku, sibling_stock DESC
 )
 
--- Final: join OOS SKU with best sibling using 3-level priority
+-- ─────────────────────────────────────────────────────────────────────────────
+-- FINAL SELECT — Priority order:
+--   P0: color-based variant (sir's method — works without parent_sku)
+--   P1: same parent + same base + same parts
+--   P2: same parent + same parts
+--   P3: same parent any sibling
+-- ─────────────────────────────────────────────────────────────────────────────
 SELECT
     o.sku               AS out_of_stock_sku,
     o.stock             AS current_stock,
@@ -302,32 +417,42 @@ SELECT
     o.holder_name,
     o.parent_sku,
     COALESCE(
+        -- P0: color variant (no parent needed)
+        p0.variant_sku,
+        -- P1: same base + same parts under parent
         CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_sku END,
+        -- P2: same parts under parent
         CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_sku END,
+        -- P3: any sibling under parent
         CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_sku END
     )                   AS suggested_sku,
     COALESCE(
+        p0.variant_stock,
         CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_stock END,
         CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_stock END,
         CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_stock END
     )                   AS suggested_stock,
     COALESCE(
+        NULLIF(p0.variant_color, ''),
         CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_color END,
         CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_color END,
         CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_color END
     )                   AS suggested_color,
     COALESCE(
+        NULLIF(p0.variant_asin, ''),
         CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_asin END,
         CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_asin END,
         CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_asin END
     )                   AS suggested_asin,
     COALESCE(
+        p0.variant_name,
         CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_name END,
         CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_name END,
         CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_name END
     )                   AS suggested_name,
     CASE
         WHEN COALESCE(
+            p0.variant_sku,
             CASE WHEN p1.sibling_sku != o.sku THEN p1.sibling_sku END,
             CASE WHEN p2.sibling_sku != o.sku THEN p2.sibling_sku END,
             CASE WHEN p3.sibling_sku != o.sku THEN p3.sibling_sku END
@@ -335,18 +460,20 @@ SELECT
         ELSE 'REMAP_AVAILABLE'
     END                 AS remap_status
 FROM oos o
--- P1: same base_sku + same parts count (best match — same product type, different color ok)
+-- P0: color variant
+LEFT JOIN best_color_variant p0 ON p0.oos_sku = o.sku
+-- P1: same base_sku + same parts
 LEFT JOIN best_same_base_parts p1
        ON o.parent_sku IS NOT NULL
       AND p1.parent_sku   = o.parent_sku
       AND p1.sibling_base = SPLIT_PART(o.sku, '+', 1)
       AND p1.sibling_parts = ARRAY_LENGTH(STRING_TO_ARRAY(o.sku, '+'), 1)
--- P2: different base but same parts count (cross-color, same bundle type)
+-- P2: same parts
 LEFT JOIN best_same_parts p2
        ON o.parent_sku IS NOT NULL
       AND p2.parent_sku    = o.parent_sku
       AND p2.sibling_parts = ARRAY_LENGTH(STRING_TO_ARRAY(o.sku, '+'), 1)
--- P3: any sibling (last resort)
+-- P3: any sibling
 LEFT JOIN best_any p3
        ON o.parent_sku IS NOT NULL
       AND p3.parent_sku = o.parent_sku
@@ -479,12 +606,29 @@ def product_detail():
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute("""
                 SELECT
-                    ep.mapped_sku,
+                    dc.sku                      AS mapped_sku,
                     COALESCE(
                         NULLIF(TRIM(ept_loc.title), ''),
                         NULLIF(TRIM(ept_uk.title),  ''),
                         NULLIF(TRIM(ept_us.title),  ''),
-                        ep.title
+                        NULLIF(TRIM(ep.title),      ''),
+                        NULLIF(TRIM(dc.product_name),''),
+                        -- Borrow title from color-variant that shares same base prefix
+                        -- PLWERR → finds PLWERR+PHNW1RRR which has correct title
+                        (SELECT NULLIF(TRIM(ep2.title), '')
+                         FROM ebay_products ep2
+                         WHERE ep2.mapped_sku != dc.sku
+                           AND ep2.title IS NOT NULL
+                           AND TRIM(ep2.title) != ''
+                           AND (
+                               -- Same first component base (strip last 2 color chars)
+                               SPLIT_PART(ep2.mapped_sku, '+', 1) LIKE
+                                 SUBSTRING(SPLIT_PART(dc.sku, '+', 1), 1,
+                                   GREATEST(LENGTH(SPLIT_PART(dc.sku, '+', 1))-2, 1)) || '%'
+                           )
+                         ORDER BY LENGTH(ep2.title) DESC
+                         LIMIT 1
+                        )
                     )                           AS title,
                     ep.which_channel,
                     COALESCE(
@@ -505,19 +649,22 @@ def product_detail():
                     ep.status,
                     ep.product_description,
                     ep.selected_variations
-                FROM ebay_products ep
+                FROM dashboard_cache dc
+                LEFT JOIN ebay_products ep
+                       ON ep.mapped_sku  = dc.sku
                 LEFT JOIN ebay_product_titles ept_loc
-                       ON ept_loc.mapped_sku = ep.mapped_sku
+                       ON ept_loc.mapped_sku = dc.sku
                       AND ept_loc.site       = %s
                 LEFT JOIN ebay_product_titles ept_uk
-                       ON ept_uk.mapped_sku  = ep.mapped_sku
+                       ON ept_uk.mapped_sku  = dc.sku
                       AND ept_uk.site        = 'UK'
                 LEFT JOIN ebay_product_titles ept_us
-                       ON ept_us.mapped_sku  = ep.mapped_sku
+                       ON ept_us.mapped_sku  = dc.sku
                       AND ept_us.site        = 'US'
-                WHERE ep.mapped_sku = %s
+                WHERE dc.sku      = %s
+                  AND dc.location = %s
                 LIMIT 1
-            """, (location, sku))
+            """, (location, sku, location))
             row = cur.fetchone()
 
             # Bullet points

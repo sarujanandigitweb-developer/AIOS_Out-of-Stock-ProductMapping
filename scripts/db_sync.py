@@ -326,28 +326,39 @@ def sync_ebay_products(pg):
                            main_image_url, price, currency, listing_url, status,
                            product_description, selected_variations,
                            ROW_NUMBER() OVER (
-                               PARTITION BY TRIM(mapped_sku)
+                               PARTITION BY mapped_sku
                                ORDER BY
                                    (title IS NULL) ASC, (title = '') ASC,
-                                   CASE LOWER(which_channel)
+                                   CASE which_channel
                                        WHEN 'amazon'  THEN 1
+                                       WHEN 'Amazon'  THEN 1
                                        WHEN 'ebay'    THEN 2
+                                       WHEN 'eBay'    THEN 2
                                        WHEN 'shopify' THEN 3
+                                       WHEN 'Shopify' THEN 3
                                        ELSE 4
+                                   END ASC,
+                                   CASE site
+                                       WHEN 'UK'      THEN 0
+                                       WHEN 'US'      THEN 1
+                                       WHEN 'Germany' THEN 2
+                                       ELSE 3
                                    END ASC,
                                    LENGTH(title) DESC
                            ) AS rn
                     FROM ebay_products
-                    WHERE is_deleted = 0
-                      AND is_ended   = 0
-                      AND mapped_sku IS NOT NULL
-                      AND TRIM(mapped_sku) != ''
+                    WHERE is_deleted    = 0
+                      AND is_ended      = 0
+                      AND which_channel = 'amazon'
+                      AND mapped_sku   IS NOT NULL
+                      AND mapped_sku   != ''
                 ) ranked WHERE rn = 1
             """)
             rows_with_mapped = cur.fetchall()
 
             # ── Query 2: rows WITHOUT mapped_sku — use original sku ───────────
             # TRIM removed from WHERE — MySQL can use indexes on direct column comparison
+            # site filter added — exclude Ireland/other sites to prevent ghost listings
             cur.execute("""
                 SELECT TRIM(sku)  AS effective_sku,
                        TRIM(sku)  AS orig_sku,
@@ -363,11 +374,20 @@ def sync_ebay_products(pg):
                                PARTITION BY sku
                                ORDER BY
                                    (title IS NULL) ASC, (title = '') ASC,
-                                   CASE LOWER(which_channel)
+                                   CASE which_channel
                                        WHEN 'amazon'  THEN 1
+                                       WHEN 'Amazon'  THEN 1
                                        WHEN 'ebay'    THEN 2
+                                       WHEN 'eBay'    THEN 2
                                        WHEN 'shopify' THEN 3
+                                       WHEN 'Shopify' THEN 3
                                        ELSE 4
+                                   END ASC,
+                                   CASE site
+                                       WHEN 'UK'      THEN 0
+                                       WHEN 'US'      THEN 1
+                                       WHEN 'Germany' THEN 2
+                                       ELSE 3
                                    END ASC,
                                    LENGTH(title) DESC
                            ) AS rn
@@ -378,6 +398,7 @@ def sync_ebay_products(pg):
                       AND mapped_sku    IS NULL
                       AND sku           IS NOT NULL
                       AND sku          != ''
+                      AND site IN ('UK', 'US', 'Germany')
                 ) ranked WHERE rn = 1
             """)
             rows_null_mapped = cur.fetchall()
