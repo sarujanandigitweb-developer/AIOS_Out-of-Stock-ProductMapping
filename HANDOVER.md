@@ -8,9 +8,9 @@
 
 ## Current Project Status
 
-- **Implementation: ~98% complete.** All nine deliverables (D01–D09) are done and the
+- **Implementation: ~98% complete.** All eleven deliverables (D01–D11) are done and the
   app is deployed (Flask on port 8080 via Cloudflare tunnel; sync via OpenClaw cron).
-- **Completed phases:** D01 → D09.
+- **Completed phases:** D01 → D11.
 - **Open items** are deferred-by-design gaps, source-data quality issues, and
   organization/evidence tasks — none block operation.
 
@@ -29,6 +29,8 @@
 | D07 | Reliability — real `synced_at` stale detection, F5 fresh fetch, sync resequencing, NULL-`mapped_sku` investigation |
 | D08 | Data integrity — NULL-`mapped_sku` fallback complete, two-query split (titles + variants), full file verification |
 | D09 | Remap logic — same-holder rule, parts-count priority (P1/P2/P3), parent-SKU scoring, multi-pack exclusion, UI polish, README |
+| D10 | Remap data-quality investigation — title site-priority (UK-first), Ireland ghost-row exclusion, `PARTITION BY` index fix; 2 upstream MySQL `parent_sku` items raised |
+| D11 | P0 colour-based remap (base-signature match, no `parent_sku` needed), `product_detail` reads `dashboard_cache`, amazon-only sync filters (18 eBay SKUs removed) |
 
 ---
 
@@ -37,6 +39,17 @@
 Extracted from D01–D09 evidence records.
 
 ### High Priority
+- **Upstream MySQL `parent_sku` data quality (D10 GAP-01/02/03).** Three SKUs need the
+  product manager to fix the MySQL source: `CRSF100BC+PLTDBC` (wrong family
+  GG-OFAM-RBIO → should be CRSF100+PLOT), `PLTSBC+ICST64E27` (only an Ireland listing,
+  no UK family), `PLWEBM+PHNW1RBM` (wrong family). Code mitigates via P0 colour matching
+  but cannot fix wrong source groupings. **Action: operations/PM data-entry, not code.**
+- **D11 evidence reconcile (D11 §3 Change 6).** The base-match colour-strip title
+  fallback is implemented in `remap_server.py product_detail()` (~lines 620-664), **not**
+  in `db_sync.py get_title()` as the D11 draft stated. `get_title()` is the plain
+  UK→US→DE→global chain (db_sync.py:958). No code change needed — this is a documentation
+  reconciliation already annotated in the D11 record. If a sync-time base-match is ever
+  wanted, it does not currently exist.
 - **ph_mapping last-write-wins (D08 GAP-03).** `ph_mapping` uses `mapped_sku` as PRIMARY
   KEY; if the same SKU maps to multiple holders, `ON CONFLICT DO UPDATE` silently overwrites
   → possible **wrong holder assignment**, which directly affects same-holder remap correctness.
@@ -121,6 +134,8 @@ Day-wise records — store in `docs/evidence/` (commit pending if not yet presen
 | D07 | `2026-06-04__sarujanan__ospm__REQ-01-D07.md` | IN_PROGRESS (closed by D08) |
 | D08 | `2026-06-05__sarujanan__ospm__REQ-01-D08.md` | COMPLETE |
 | D09 | `2026-06-08__sarujanan__ospm__REQ-01-D09.md` | COMPLETE |
+| D10 | `2026-06-09__sarujanan__ospm__REQ-01-D10.md` | COMPLETE |
+| D11 | `2026-06-10__sarujanan__ospm__REQ-01-D11.md` | COMPLETE |
 
 ---
 

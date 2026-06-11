@@ -7,6 +7,30 @@
 
 ---
 
+## [D11] — 2026-06-10 — P0 colour-based remap + amazon-only sync + title fallback
+- **Added** a P0 colour-variant CTE in `REMAP_QUERY` that matches siblings by base
+  signature (strip 2-char colour suffix per `+`-component via `ARRAY_AGG`+`UNNEST`),
+  same parts count, same holder, stock > 10 — works with **no** `parent_sku`. Runs
+  before P1/P2/P3, merged by `COALESCE(p0,p1,p2,p3)`. Old logic preserved.
+- **Changed** `product_detail()` to read `FROM dashboard_cache LEFT JOIN ebay_products`
+  so no valid dashboard SKU returns "No product found" (fixes PLWERR detail card).
+- **Added** `dashboard_cache.product_name` as a final title fallback; base-match colour
+  borrowing implemented in `product_detail` (see D11 §3 Change 6 reconciliation note).
+- **Changed** `sync_ebay_products` and `sync_ebay_product_titles` to `which_channel='amazon'`
+  only — 18 eBay-only SKUs removed; no eBay/Shopify titles stored.
+- Evidence: `docs/evidence/2026-06-10__sarujanan__ospm__REQ-01-D11.md`
+
+## [D10] — 2026-06-09 — Remap data-quality investigation + title language fix
+- **Added** site-priority ordering (UK=0/US=1/Germany=2/other=3) to `sync_ebay_products`
+  dedup — UK English title wins over Spanish/Polish/Mexican titles.
+- **Added** `site IN ('UK','US','Germany')` to `sync_ebay_products` Query 2 — removes
+  Ireland "ghost" NULL-`mapped_sku` rows that created phantom NO_ALTERNATIVE OOS entries.
+- **Changed** dedup `PARTITION BY TRIM(mapped_sku)` → `PARTITION BY mapped_sku` (restores
+  MySQL index use); removed per-row `LOWER()` from the channel CASE.
+- **Investigated** 3 reported NO_ALTERNATIVE SKUs → 1 code fix (Ireland ghost), 2 logged
+  as upstream MySQL `parent_sku` data-quality items for the product manager.
+- Evidence: `docs/evidence/2026-06-09__sarujanan__ospm__REQ-01-D10.md`
+
 ## [D09] — 2026-06-08 — Remap logic + parent-SKU selection + UI polish
 - **Added** same-holder hard rule in the siblings CTE — 13 cross-holder remap
   suggestions eliminated (→ 0).
