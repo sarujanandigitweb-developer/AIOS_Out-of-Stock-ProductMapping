@@ -38,6 +38,7 @@ except ImportError:
 HERE     = os.path.dirname(os.path.abspath(__file__))
 HTML_FILE = os.getenv("DASHBOARD_HTML", os.path.join(HERE, "stock_dashboard.html"))
 SQL_FILE  = os.getenv("DASHBOARD_SQL",  os.path.join(HERE, "sql", "dashboard_queries.sql"))
+PH_DIR    = os.getenv("DASHBOARD_PH_DIR", os.path.join(HERE, "portfolio_holders"))
 
 MARKER_START = "<!-- DASHBOARD_DATA_START -->"
 MARKER_END   = "<!-- DASHBOARD_DATA_END -->"
@@ -94,8 +95,9 @@ def get_title(uk, us, de, g, loc):
     elif loc == "Germany": title = de or uk or us or g
     elif loc == "US":      title = us or uk or de or g
     else:                  title = uk or us or de or g
-    title = title.strip()
-    return (title[:60] + "…") if len(title) > 60 else title
+    # Keep the FULL title — the table cell truncates visually with CSS ellipsis
+    # and shows the complete name via its title= tooltip on hover.
+    return title.strip()
 
 SORT = {"CRITICAL": 0, "LOW": 1, "HEALTHY": 2, "OVERSTOCKED": 3}
 
@@ -176,6 +178,109 @@ def safe_json(obj):
     return s.replace("<", "\\u003c").replace(">", "\\u003e")
 
 
+# ── Helpers shared by common + per-holder generation ─────────────────────────
+def _data_block(dashboard_data):
+    """The exact marker block the common refresh writes (same variable name)."""
+    return (MARKER_START + "\n<script>\nvar EMBEDDED_DASHBOARD_DATA = "
+            + safe_json(dashboard_data) + ";\n</script>\n" + MARKER_END)
+
+def _atomic_write(path, content):
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp, path)
+    except Exception:
+        try: os.remove(tmp)
+        except Exception: pass
+        raise
+
+def ph_slug(name):
+    """Canonical Portfolio-Holder name -> file-safe slug (no second mapping).
+       'Tharshika - Nelliady' -> 'tharshika_nelliady'; 'Saranya Intern' -> 'saranya_intern'."""
+    return re.sub(r"[^a-z0-9]+", "_", (name or "").lower()).strip("_")
+
+
+# ── Individual-dashboard holder selector (UX) ────────────────────────────────
+# An individual dashboard contains ONLY one holder, so the "All Holders" tab is
+# redundant (identical output) and misleading (implies other holders exist).
+# For INDIVIDUAL files only, drop "All Holders" and show just this holder as the
+# active tab. Applied to the generated per-holder HTML only — the common
+# stock_dashboard.html is never touched. No filtering/calculation/layout change:
+# the holder buttons rendered change, nothing else.
+_SEL_STATIC_OLD = '<button class="hbtn active" data-h="ALL" onclick="filterHolder(this)">All Holders</button>'
+_SEL_BUILD_OLD  = ("var html='<button class=\"hbtn'+(active==='ALL'?' active':'')+'\" "
+                   "data-h=\"ALL\" onclick=\"filterHolder(this)\">All Holders</button>';")
+# buildHolderTabs: no "All Holders" button; mark this holder active (visual only —
+# activeHolder/filtering is untouched, and single-holder data is identical anyway).
+_SEL_BUILD_NEW  = "var html='';active=holders.length?holders[0].name:active;"
+
+def _individualize_selector(hhtml, holder):
+    esc = (holder or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    static_new = '<button class="hbtn active" data-h="ALL" onclick="filterHolder(this)">' + esc + '</button>'
+    n1 = hhtml.count(_SEL_STATIC_OLD)
+    n2 = hhtml.count(_SEL_BUILD_OLD)
+    hhtml = hhtml.replace(_SEL_STATIC_OLD, static_new, 1)
+    hhtml = hhtml.replace(_SEL_BUILD_OLD,  _SEL_BUILD_NEW, 1)
+    return hhtml, (n1 == 1 and n2 == 1)
+
+
+# ── Per-Portfolio-Holder standalone dashboards ───────────────────────────────
+# Same template HTML/CSS/JS, same transforms — only the embedded data is filtered
+# to a single holder. Filenames use the EXISTING norm_holder() canonical name.
+def generate_holder_dashboards(template_html, base_rows, updated_at):
+    os.makedirs(PH_DIR, exist_ok=True)
+    # Portfolio-Holder list derived from the SAME normalization as the dashboard
+    # (order_transaction.user_name -> norm_holder). No second mapping. UNASSIGNED
+    # never reaches here (base query already inner-joins a non-empty holder), but
+    # exclude it defensively so it is never generated.
+    holders = sorted({norm_holder(r["holder_raw"]) for r in base_rows} - {"UNASSIGNED", ""})
+    pattern = re.escape(MARKER_START) + r".*?" + re.escape(MARKER_END)
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    manifest, valid_files = [], set()
+    for h in holders:
+        filtered = [r for r in base_rows if norm_holder(r["holder_raw"]) == h]
+        hdata, hmp = build_dashboard_data(filtered, updated_at)   # SAME calculations
+        block = _data_block(hdata)
+        hhtml = re.sub(pattern, lambda _m: block, template_html, count=1, flags=re.DOTALL)
+        hhtml, sel_ok = _individualize_selector(hhtml, h)         # show only THIS holder
+        if not sel_ok:
+            log.warning("Holder-selector markers not found for %s — file will still show 'All Holders'.", h)
+        fname = ph_slug(h) + "_stock_dashboard.html"
+        _atomic_write(os.path.join(PH_DIR, fname), hhtml)
+        valid_files.add(fname)
+        manifest.append({
+            "portfolio_holder": h,            # canonical PH name (for the next phase / DB key)
+            "file_name":        fname,        # generated file name
+            "file_path":        os.path.join("portfolio_holders", fname),
+            "generated_at":     generated_at, # generated timestamp
+            "total_skus":       hmp["ALL"]["TOTAL"],
+            "critical":         hmp["ALL"]["CRITICAL"],
+        })
+        log.info("  PH dashboard: %-22s -> %-40s (%d SKUs, %d critical)",
+                 h, fname, hmp["ALL"]["TOTAL"], hmp["ALL"]["CRITICAL"])
+
+    # Remove stale dashboards for holders that no longer exist (auto de-provision).
+    removed = []
+    for f in os.listdir(PH_DIR):
+        if f.endswith("_stock_dashboard.html") and f not in valid_files:
+            try:
+                os.remove(os.path.join(PH_DIR, f)); removed.append(f)
+            except Exception:
+                pass
+    if removed:
+        log.info("  Removed %d stale PH dashboard(s): %s", len(removed), ", ".join(sorted(removed)))
+
+    # Metadata manifest for the NEXT phase (PostgreSQL HTML storage). Not uploaded here.
+    _atomic_write(os.path.join(PH_DIR, "manifest.json"),
+                  json.dumps({"generated_at": generated_at,
+                              "common_dashboard": "stock_dashboard.html",
+                              "holder_count": len(holders),
+                              "holders": manifest}, indent=2, ensure_ascii=False))
+    return {"count": len(holders), "holders": holders, "removed": removed}
+
+
 def main():
     # 1. Read the current HTML up-front and confirm the markers exist BEFORE we
     #    touch the database — if they are missing we must not overwrite anything.
@@ -251,7 +356,36 @@ def main():
         try: os.remove(tmp)
         except Exception: pass
         return 1
-    log.info("Updated stock_dashboard.html")
+    log.info("Updated stock_dashboard.html (common — all portfolio holders)")
+
+    # 6. Generate one standalone dashboard per Portfolio Holder (filtered data only).
+    #    The common dashboard is already written; a failure here does not corrupt it.
+    try:
+        # Use the ORIGINAL template (identical HTML/CSS/JS) so per-holder files differ
+        # from the common dashboard ONLY in the embedded data block.
+        gen = generate_holder_dashboards(html, base_rows, updated_at)
+        log.info("Generated %d portfolio-holder dashboards -> %s (manifest.json written)",
+                 gen["count"], PH_DIR)
+    except Exception as e:
+        log.error("Per-holder generation failed (common dashboard is intact): %s", e)
+        return 1
+
+    # 7. Upload phase — push common + per-holder dashboards into tech_team_outputs.ph_task.
+    #    Reuses the SAME DB_CONFIG. Set DASHBOARD_UPLOAD=0 to generate without uploading.
+    if os.getenv("DASHBOARD_UPLOAD", "1") != "0":
+        try:
+            import upload_stock_dashboards as up
+            s = up.upload_all(DB_CONFIG, HTML_FILE, PH_DIR)
+            log.info("Upload phase: uploaded=%d inserted=%d updated=%d failed=%d (of %d generated)",
+                     s["uploaded"], s["inserted"], s["updated"], s["failed"], s["generated"])
+            if s["failed"]:
+                log.warning("%d dashboard upload(s) failed: %s", s["failed"], s["failures"])
+        except Exception as e:
+            log.error("Upload phase failed (dashboards were generated): %s", e)
+            return 1
+    else:
+        log.info("Upload phase skipped (DASHBOARD_UPLOAD=0)")
+
     log.info("Refresh completed successfully")
     return 0
 

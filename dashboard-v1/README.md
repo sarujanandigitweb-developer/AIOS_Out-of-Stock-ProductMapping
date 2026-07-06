@@ -91,20 +91,42 @@ Expected output:
 
 Exit code `0` = success. Any non-zero exit code means the HTML was **not** changed.
 
-## 4. Schedule daily execution (cron)
+## 4. Schedule hourly execution (cron)
 
-Edit the crontab (`crontab -e`) and add — this runs every day at **06:00**:
+`refresh_stock_dashboard.py` does everything in one run: generate the common
+dashboard → generate every Portfolio-Holder dashboard → **upload all of them into
+`tech_team_outputs.ph_task`** (see §6). Edit the crontab (`crontab -e`) — runs at
+the top of every hour:
 
 ```cron
-# Refresh the standalone Stock Dashboard every day at 06:00
-0 6 * * * cd /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard && \
+# Refresh + upload the Stock Dashboards every hour
+0 * * * * cd /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1 && \
   . ./.env && /usr/bin/python3 refresh_stock_dashboard.py >> refresh.log 2>&1
 ```
 
 Notes:
 - `. ./.env` loads the credentials; drop it if you set them another way.
-- All `[INFO]`/`[ERROR]` lines are appended to `dashboard/refresh.log`.
+- All `[INFO]`/`[ERROR]` lines are appended to `refresh.log`.
 - Use an absolute path to `python3` (find it with `which python3`).
+
+## 6. Automatic upload into `tech_team_outputs.ph_task`
+
+`upload_stock_dashboards.py` pushes the generated HTML into the task feed table,
+reusing the **same** `DB_CONFIG` (no duplicate credentials):
+
+- **Step 1** — the common dashboard → `assigned_user = 'Bietrick'`.
+- **Step 2** — every Portfolio Holder → `assigned_user = <canonical PH name>` (the
+  existing `norm_holder` names; no second mapping).
+- Fields: `project_name='Portfolio Stock Level Dashboard'`, `project_code='PSLD'`,
+  `task_name='Amazon Stock Level Dashboard'`, `task_id='PSLD_<name>_stock_Dashboard-V1'`,
+  `team='Technical'`, `developer='Sarujanan'`, `phase_level=1`, `version_level=1`,
+  `version_status='Released'`; `action_took_by` / `action_took_date_time` left NULL.
+- **Idempotent UPSERT** keyed on `(project_code='PSLD', assigned_user)` — updates the
+  existing PSLD row (html_content, task_id, version, description, updated_at) or inserts
+  a new one. It never touches `action_took_*` or rows of other projects (`Bietrick`
+  also exists under WLSP / ph-asin / SOCCGAP).
+- Run on its own with `python3 upload_stock_dashboards.py`; skip it inside the refresh
+  with `DASHBOARD_UPLOAD=0`.
 
 ---
 
