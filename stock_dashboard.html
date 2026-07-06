@@ -11,7 +11,7 @@
 --shadow:0 2px 12px rgba(0,0,0,.35);--shadow-hover:0 4px 20px rgba(0,0,0,.5);}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
-header{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);z-index:100;}
+header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);z-index:100;}
 header h1{font-size:1.2rem;font-weight:700;}
 .header-right{display:flex;align-items:center;gap:10px;}
 header .ts{font-size:0.72rem;color:var(--muted);font-family:"DM Mono",monospace;}
@@ -76,7 +76,7 @@ header .ts{font-size:0.72rem;color:var(--muted);font-family:"DM Mono",monospace;
 .sv.over{color:var(--blue);}
 /* ── Status cards ── */
 .main-wrap{display:flex;flex:1;overflow:hidden;height:calc(100vh - 52px);position:relative;}
-.dashboard{flex:1;padding:20px 24px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.dashboard{flex:1;padding:20px 24px;overflow-y:auto;min-height:0;}
 .dashboard::-webkit-scrollbar{width:4px;}
 .dashboard::-webkit-scrollbar-track{background:transparent;}
 .dashboard::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
@@ -121,7 +121,7 @@ header .ts{font-size:0.72rem;color:var(--muted);font-family:"DM Mono",monospace;
 .toolbar select:focus{outline:none;border-color:#3b82f6;}
 .rc{font-size:0.7rem;color:var(--muted);font-family:"DM Mono",monospace;padding:4px 0;}
 /* ── Table ── */
-.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--border);scrollbar-width:none;}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
 .tw::-webkit-scrollbar{display:none;}
 table{width:100%;border-collapse:collapse;font-size:0.78rem;table-layout:fixed;}
 thead th{background:var(--surface);padding:9px 11px;text-align:left;font-size:0.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;}
@@ -373,8 +373,8 @@ html.theme-light .rc,html.theme-light .ri,html.theme-light .loading-text{color:#
       <button class="hbtn active" data-h="ALL" onclick="filterHolder(this)">All Holders</button>
     </div>
     <div class="toolbar">
-      <input type="search" id="qbox" placeholder="Search SKU or product name..." oninput="applyFilters()">
-      <select id="sf" onchange="onStatusDrop()">
+     <input type="search" id="qbox" placeholder="Search SKU or product name..." oninput="applyFilters()" aria-label="Search SKU or product name" title="Search SKU or product name">
+      <select id="sf" onchange="onStatusDrop()" aria-label="Filter by status" title="Filter by status">
         <option value="">All Statuses</option>
         <option value="CRITICAL">Critical</option>
         <option value="LOW">Low</option>
