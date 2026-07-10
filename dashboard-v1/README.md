@@ -125,7 +125,8 @@ reusing the **same** `DB_CONFIG` (no duplicate credentials):
 - Fields: `project_name='Portfolio Stock Level Dashboard'`, `project_code='PSLD'`,
   `task_name='Amazon Stock Level Dashboard'`, `task_id='PSLD_<name>_stock_Dashboard-V1'`,
   `team='Technical'`, `developer='Sarujanan'`, `phase_level=1`, `version_level=1`,
-  `version_status='Released'`; `action_took_by` / `action_took_date_time` left NULL.
+  `version_status='released'`, `assigned_user_team='ph_priors'`;
+  `action_took_by` / `action_took_date_time` left NULL; `id` is an identity column.
 - **Idempotent UPSERT** keyed on `(project_code='PSLD', assigned_user)` — updates the
   existing PSLD row (html_content, task_id, version, description, updated_at) or inserts
   a new one. It never touches `action_took_*` or rows of other projects (`Bietrick`

@@ -45,7 +45,8 @@ TEAM           = "Technical"
 DEVELOPER      = "Sarujanan"
 PHASE_LEVEL    = 1
 VERSION_LEVEL  = 1
-VERSION_STATUS = "Released"
+VERSION_STATUS = "released"          # lowercase, as stored by the other project feeds
+ASSIGNED_USER_TEAM = "ph_priors"     # column added to tech_team_outputs.ph_task
 DESCRIPTION    = ("Displays the Amazon Stock Level Dashboard assigned to the Portfolio Holder, "
                   "including stock status, inventory levels, sales performance, and recommended "
                   "actions for effective stock management.")
@@ -103,18 +104,18 @@ def _upsert(cur, assigned_user, html):
             "UPDATE tech_team_outputs.ph_task SET "
             "project_name=%s, task_name=%s, task_id=%s, team=%s, developer=%s, "
             "html_content=%s, description=%s, phase_level=%s, version_level=%s, "
-            "version_status=%s, updated_at=now() WHERE id=%s",
+            "version_status=%s, assigned_user_team=%s, updated_at=now() WHERE id=%s",
             (PROJECT_NAME, TASK_NAME, tid, TEAM, DEVELOPER, html, DESCRIPTION,
-             PHASE_LEVEL, VERSION_LEVEL, VERSION_STATUS, row[0]))
+             PHASE_LEVEL, VERSION_LEVEL, VERSION_STATUS, ASSIGNED_USER_TEAM, row[0]))
         return "updated"
     cur.execute(
         "INSERT INTO tech_team_outputs.ph_task "
         "(project_name, project_code, task_name, task_id, team, developer, assigned_user, "
         " html_content, description, phase_level, version_level, version_status, "
-        " action_took_by, action_took_date_time, created_at, updated_at) "
-        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,NULL,NULL,now(),now())",
+        " assigned_user_team, action_took_by, action_took_date_time, created_at, updated_at) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,NULL,NULL,now(),now())",
         (PROJECT_NAME, PROJECT_CODE, TASK_NAME, tid, TEAM, DEVELOPER, assigned_user,
-         html, DESCRIPTION, PHASE_LEVEL, VERSION_LEVEL, VERSION_STATUS))
+         html, DESCRIPTION, PHASE_LEVEL, VERSION_LEVEL, VERSION_STATUS, ASSIGNED_USER_TEAM))
     return "inserted"
 
 
