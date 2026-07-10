@@ -1,0 +1,1574 @@
+===================================================================
+RUN START     : 2026-07-06 15:00:32 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7087 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=34 LOW=16 HEALTHY=86 OVER=767 NODATA=6184 TOTAL=7087)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9827.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (372 SKUs, 2 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 0 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (124 SKUs, 4 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (761 SKUs, 2 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (207 SKUs, 7 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (244 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 1 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (695 SKUs, 8 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10111266 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (476981 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361629 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356877 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888853 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (315383 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294350 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (354012 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (580038 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337920 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540625 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430033 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345413 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94247 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (223868 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1125319 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (147588 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (344369 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (402103 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (589639 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388451 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481986 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786496 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1073246 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=287.74s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-06 15:05:50 +0530
+DURATION      : 318s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-06 15:41:13 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7087 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=34 LOW=16 HEALTHY=86 OVER=767 NODATA=6184 TOTAL=7087)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9827.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (372 SKUs, 2 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 0 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (124 SKUs, 4 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (761 SKUs, 2 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (207 SKUs, 7 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (244 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 1 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (695 SKUs, 8 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10111268 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (476981 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361629 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356877 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888853 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (315383 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294350 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (354012 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (580038 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337920 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540625 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430033 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345413 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94247 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (223868 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1125319 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (147588 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (344369 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (402103 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (589639 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388451 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481986 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786496 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1073248 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=232.08s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-06 15:45:36 +0530
+DURATION      : 263s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-06 16:00:01 +0530
+===================================================================
+RUN START     : 2026-07-06 17:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7087 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=34 LOW=16 HEALTHY=86 OVER=767 NODATA=6184 TOTAL=7087)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9827.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (372 SKUs, 2 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 0 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (124 SKUs, 4 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (761 SKUs, 2 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (207 SKUs, 7 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (244 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 1 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (695 SKUs, 8 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10111282 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (476981 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361629 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356877 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888853 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (315383 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294350 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (354012 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (580038 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337920 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540625 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430033 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345414 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94247 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (223868 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1125319 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (147588 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (344369 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (402103 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (589639 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388451 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481986 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786511 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1073246 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=663.78s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-06 17:11:46 +0530
+DURATION      : 705s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-06 18:00:01 +0530
+===================================================================
+RUN START     : 2026-07-08 09:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107874 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[ERROR]   FAILED  mothajini            : duplicate key value violates unique constraint "ph_task_pkey"
+DETAIL:  Key (id)=(115) already exists.
+
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[ERROR]   FAILED  paulr                : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_paulr_stock_Dashboard-V1) already exists.
+
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[ERROR]   FAILED  prasath              : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_prasath_stock_Dashboard-V1) already exists.
+
+[ERROR]   FAILED  preethi              : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_preethi_stock_Dashboard-V1) already exists.
+
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345320 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[ERROR]   FAILED  shimee               : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_shimee_stock_Dashboard-V1) already exists.
+
+[ERROR]   FAILED  thanucha             : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_thanucha_stock_Dashboard-V1) already exists.
+
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[ERROR]   FAILED  Tharsiga(nelli)      : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_Tharsiga(nelli)_stock_Dashboard-V1) already exists.
+
+[ERROR]   FAILED  Tharsika(jaffna)     : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_Tharsika(jaffna)_stock_Dashboard-V1) already exists.
+
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[ERROR]   FAILED  thuwaraga            : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_thuwaraga_stock_Dashboard-V1) already exists.
+
+[ERROR]   FAILED  utharsika            : duplicate key value violates unique constraint "ph_task_task_id_unique"
+DETAIL:  Key (task_id)=(PSLD_utharsika_stock_Dashboard-V1) already exists.
+
+[INFO] Upload summary: generated=25 uploaded=15 inserted=0 updated=15 failed=10 missing=0 duplicates=0 duration=556.93s
+[INFO] Upload phase: uploaded=15 inserted=0 updated=15 failed=10 (of 25 generated)
+[WARNING] 10 dashboard upload(s) failed: [{'assigned_user': 'mothajini', 'error': 'duplicate key value violates unique constraint "ph_task_pkey"\nDETAIL:  Key (id)=(115) already exists.\n'}, {'assigned_user': 'paulr', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_paulr_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'prasath', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_prasath_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'preethi', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_preethi_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'shimee', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_shimee_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'thanucha', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_thanucha_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'Tharsiga(nelli)', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_Tharsiga(nelli)_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'Tharsika(jaffna)', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_Tharsika(jaffna)_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'thuwaraga', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_thuwaraga_stock_Dashboard-V1) already exists.\n'}, {'assigned_user': 'utharsika', 'error': 'duplicate key value violates unique constraint "ph_task_task_id_unique"\nDETAIL:  Key (task_id)=(PSLD_utharsika_stock_Dashboard-V1) already exists.\n'}]
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 09:09:49 +0530
+DURATION      : 588s
+GENERATED     : 25
+UPLOADED      : 15
+INSERTED      : 0
+UPDATED       : 15
+FAILED        : 10
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 10:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107867 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540584 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786524 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078299 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=456.82s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 10:08:10 +0530
+DURATION      : 489s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 11:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107886 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786539 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078299 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=472.00s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 11:08:22 +0530
+DURATION      : 501s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 12:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107886 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786539 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078299 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=1216.33s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 12:20:48 +0530
+DURATION      : 1247s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 13:00:02 +0530
+[ERROR] Database error — keeping previous embedded data. Details: connection to server at "149.28.134.54", port 5435 failed: FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+
+RUN END       : 2026-07-08 13:00:02 +0530
+DURATION      : 0s
+GENERATED     : ?
+UPLOADED      : ?
+INSERTED      : ?
+UPDATED       : ?
+FAILED        : ?
+EXIT CODE     : 1
+FINAL STATUS  : FAILED (exit 1)
+
+===================================================================
+RUN START     : 2026-07-08 14:00:02 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107888 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786539 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078301 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=592.86s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 14:10:29 +0530
+DURATION      : 627s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 15:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107871 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786524 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078299 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=398.33s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 15:07:11 +0530
+DURATION      : 430s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 16:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107888 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786539 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078301 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=754.83s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 16:13:09 +0530
+DURATION      : 788s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 17:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=32 LOW=18 HEALTHY=76 OVER=786 NODATA=6177 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 1 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 10 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107873 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477119 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361523 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356853 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333161 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888353 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314854 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294249 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353187 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576365 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337929 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540588 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345319 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94277 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122418 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345918 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403876 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588970 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388461 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481928 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786524 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078301 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=623.55s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-08 17:10:54 +0530
+DURATION      : 653s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-08 18:00:01 +0530
+===================================================================
+RUN START     : 2026-07-09 09:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=30 LOW=17 HEALTHY=72 OVER=759 NODATA=6211 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 0 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 9 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107818 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477129 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361517 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356814 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333157 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888387 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314838 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294243 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353186 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576331 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337931 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540559 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345322 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94285 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122408 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345914 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403858 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588969 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388469 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481936 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786573 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078287 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=12.11s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 09:00:53 +0530
+DURATION      : 52s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 10:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=30 LOW=17 HEALTHY=72 OVER=759 NODATA=6211 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 0 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 9 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107817 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477129 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361517 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356814 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333157 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888387 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314838 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294243 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353186 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576331 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337931 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540559 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345321 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94285 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122408 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345914 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403858 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588969 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388469 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481936 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786573 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078287 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=10.94s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 10:00:45 +0530
+DURATION      : 44s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 12:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (7089 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=30 LOW=17 HEALTHY=72 OVER=759 NODATA=6211 TOTAL=7089)
+[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (9823.7 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (304 SKUs, 0 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (214 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (224 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (579 SKUs, 1 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (188 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (167 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (215 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (370 SKUs, 4 critical)
+[INFO]   PH dashboard: Poovitha               -> poovitha_stock_dashboard.html            (199 SKUs, 0 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (344 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (272 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (208 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (30 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (123 SKUs, 3 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (760 SKUs, 0 critical)
+[INFO]   PH dashboard: Thanucha Intern        -> thanucha_intern_stock_dashboard.html     (68 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (208 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (245 SKUs, 1 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (402 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (239 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (305 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (524 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (699 SKUs, 9 critical)
+[INFO] Generated 24 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (10107818 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (477129 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (361517 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (356814 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (333157 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (888387 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (314838 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (294243 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (353186 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (576331 bytes)
+[INFO]   UPDATED  Poovitha             task_id=PSLD_Poovitha_stock_Dashboard-V1         (337931 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (540559 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (430632 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (345322 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (94285 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (222470 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1122408 bytes)
+[INFO]   UPDATED  thanucha             task_id=PSLD_thanucha_stock_Dashboard-V1         (145919 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (345914 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (403858 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (588969 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (388469 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (481936 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (786573 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1078287 bytes)
+[INFO] Upload summary: generated=25 uploaded=25 inserted=0 updated=25 failed=0 missing=0 duplicates=0 duration=9.60s
+[INFO] Upload phase: uploaded=25 inserted=0 updated=25 failed=0 (of 25 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 12:00:41 +0530
+DURATION      : 40s
+GENERATED     : 25
+UPLOADED      : 25
+INSERTED      : 0
+UPDATED       : 25
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 13:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=35 LOW=17 HEALTHY=81 OVER=831 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.1 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 0 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 4 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 0 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 9 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO]   Removed 2 stale PH dashboard(s): poovitha_stock_dashboard.html, thanucha_intern_stock_dashboard.html
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483533 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494061 bytes)
+[INFO]   INSERTED Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   INSERTED Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395454 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387159 bytes)
+[INFO]   INSERTED Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410616 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932029 bytes)
+[INFO]   INSERTED Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333880 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347518 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598960 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639784 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465519 bytes)
+[INFO]   INSERTED Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366149 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237883 bytes)
+[INFO]   INSERTED Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146683 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236615 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157960 bytes)
+[INFO]   INSERTED thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346023 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483758 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609712 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450052 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792174 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088223 bytes)
+[INFO]   INSERTED Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=8 updated=23 failed=0 missing=0 duplicates=0 duration=12.86s
+[INFO] Upload phase: uploaded=31 inserted=8 updated=23 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 13:00:47 +0530
+DURATION      : 46s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 8
+UPDATED       : 23
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 14:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=43 LOW=11 HEALTHY=83 OVER=827 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 1 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 6 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 3 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 3 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 10 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483422 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494054 bytes)
+[INFO]   UPDATED  Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   UPDATED  Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395463 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387155 bytes)
+[INFO]   UPDATED  Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410615 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932023 bytes)
+[INFO]   UPDATED  Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333863 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347517 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598945 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639781 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465481 bytes)
+[INFO]   UPDATED  Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366145 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237882 bytes)
+[INFO]   UPDATED  Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146676 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236595 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157993 bytes)
+[INFO]   UPDATED  thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346011 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483763 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609700 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450047 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792188 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088214 bytes)
+[INFO]   UPDATED  Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=0 updated=31 failed=0 missing=0 duplicates=0 duration=11.82s
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 14:00:46 +0530
+DURATION      : 45s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 0
+UPDATED       : 31
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 15:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=43 LOW=11 HEALTHY=83 OVER=827 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 1 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 6 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 3 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 3 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 10 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483421 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494054 bytes)
+[INFO]   UPDATED  Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   UPDATED  Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395463 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387155 bytes)
+[INFO]   UPDATED  Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410615 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932023 bytes)
+[INFO]   UPDATED  Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333863 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347517 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598945 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639781 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465481 bytes)
+[INFO]   UPDATED  Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366146 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237882 bytes)
+[INFO]   UPDATED  Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146676 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236595 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157993 bytes)
+[INFO]   UPDATED  thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346011 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483763 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609700 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450047 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792188 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088212 bytes)
+[INFO]   UPDATED  Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=0 updated=31 failed=0 missing=0 duplicates=0 duration=16.33s
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 15:00:50 +0530
+DURATION      : 49s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 0
+UPDATED       : 31
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 16:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=43 LOW=11 HEALTHY=83 OVER=827 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 1 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 6 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 3 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 3 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 10 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483405 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494054 bytes)
+[INFO]   UPDATED  Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   UPDATED  Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395463 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387155 bytes)
+[INFO]   UPDATED  Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410615 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932023 bytes)
+[INFO]   UPDATED  Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333863 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347517 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598945 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639781 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465481 bytes)
+[INFO]   UPDATED  Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366145 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237882 bytes)
+[INFO]   UPDATED  Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146676 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236595 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157993 bytes)
+[INFO]   UPDATED  thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346011 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483763 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609700 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450047 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792173 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088212 bytes)
+[INFO]   UPDATED  Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=0 updated=31 failed=0 missing=0 duplicates=0 duration=12.90s
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 16:00:46 +0530
+DURATION      : 45s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 0
+UPDATED       : 31
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 17:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=43 LOW=11 HEALTHY=83 OVER=827 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 1 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 6 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 3 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 3 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 10 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483420 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494054 bytes)
+[INFO]   UPDATED  Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   UPDATED  Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395463 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387155 bytes)
+[INFO]   UPDATED  Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410615 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932023 bytes)
+[INFO]   UPDATED  Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333863 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347517 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598945 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639781 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465481 bytes)
+[INFO]   UPDATED  Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366145 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237882 bytes)
+[INFO]   UPDATED  Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146676 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236595 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157993 bytes)
+[INFO]   UPDATED  thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346011 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483763 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609700 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450047 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792188 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088212 bytes)
+[INFO]   UPDATED  Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=0 updated=31 failed=0 missing=0 duplicates=0 duration=12.28s
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 17:00:46 +0530
+DURATION      : 45s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 0
+UPDATED       : 31
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+
+===================================================================
+RUN START     : 2026-07-09 18:00:01 +0530
+[INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
+[INFO] Loaded product table (8056 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=43 LOW=11 HEALTHY=83 OVER=827 NODATA=7092 TOTAL=8056)
+[INFO] Loaded portfolio holders    (30 holders)
+[INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
+[INFO] Generated embedded dashboard data (11167.0 KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO]   PH dashboard: Abinayaa               -> abinayaa_stock_dashboard.html            (317 SKUs, 1 critical)
+[INFO]   PH dashboard: Akalika                -> akalika_stock_dashboard.html             (109 SKUs, 1 critical)
+[INFO]   PH dashboard: Akanila                -> akanila_stock_dashboard.html             (238 SKUs, 1 critical)
+[INFO]   PH dashboard: Arudchelvi             -> arudchelvi_stock_dashboard.html          (232 SKUs, 1 critical)
+[INFO]   PH dashboard: Dilakshiga             -> dilakshiga_stock_dashboard.html          (53 SKUs, 0 critical)
+[INFO]   PH dashboard: Dilani                 -> dilani_stock_dashboard.html              (261 SKUs, 2 critical)
+[INFO]   PH dashboard: Ilakkiya               -> ilakkiya_stock_dashboard.html            (206 SKUs, 1 critical)
+[INFO]   PH dashboard: Jasmini                -> jasmini_stock_dashboard.html             (608 SKUs, 1 critical)
+[INFO]   PH dashboard: Jathisha               -> jathisha_stock_dashboard.html            (142 SKUs, 0 critical)
+[INFO]   PH dashboard: Jubista                -> jubista_stock_dashboard.html             (202 SKUs, 1 critical)
+[INFO]   PH dashboard: Mothajini              -> mothajini_stock_dashboard.html           (204 SKUs, 0 critical)
+[INFO]   PH dashboard: Nithushana             -> nithushana_stock_dashboard.html          (171 SKUs, 0 critical)
+[INFO]   PH dashboard: Paulroshan             -> paulroshan_stock_dashboard.html          (387 SKUs, 4 critical)
+[INFO]   PH dashboard: Prasath                -> prasath_stock_dashboard.html             (414 SKUs, 0 critical)
+[INFO]   PH dashboard: Preethi                -> preethi_stock_dashboard.html             (297 SKUs, 0 critical)
+[INFO]   PH dashboard: Ramsika                -> ramsika_stock_dashboard.html             (51 SKUs, 0 critical)
+[INFO]   PH dashboard: Renuha                 -> renuha_stock_dashboard.html              (222 SKUs, 1 critical)
+[INFO]   PH dashboard: Saranya Intern         -> saranya_intern_stock_dashboard.html      (128 SKUs, 1 critical)
+[INFO]   PH dashboard: Sarbavi                -> sarbavi_stock_dashboard.html             (69 SKUs, 0 critical)
+[INFO]   PH dashboard: Shanthini              -> shanthini_stock_dashboard.html           (133 SKUs, 6 critical)
+[INFO]   PH dashboard: Shimee                 -> shimee_stock_dashboard.html              (784 SKUs, 3 critical)
+[INFO]   PH dashboard: Thanusha               -> thanusha_stock_dashboard.html            (44 SKUs, 0 critical)
+[INFO]   PH dashboard: Tharshana              -> tharshana_stock_dashboard.html           (211 SKUs, 2 critical)
+[INFO]   PH dashboard: Tharshika - Nelliady   -> tharshika_nelliady_stock_dashboard.html  (301 SKUs, 3 critical)
+[INFO]   PH dashboard: Tharsika               -> tharsika_stock_dashboard.html            (416 SKUs, 1 critical)
+[INFO]   PH dashboard: Theepana               -> theepana_stock_dashboard.html            (278 SKUs, 1 critical)
+[INFO]   PH dashboard: Thojika                -> thojika_stock_dashboard.html             (285 SKUs, 2 critical)
+[INFO]   PH dashboard: Thuwaraha              -> thuwaraha_stock_dashboard.html           (528 SKUs, 0 critical)
+[INFO]   PH dashboard: Utharsika              -> utharsika_stock_dashboard.html           (708 SKUs, 10 critical)
+[INFO]   PH dashboard: Vaishnavi              -> vaishnavi_stock_dashboard.html           (57 SKUs, 0 critical)
+[INFO] Generated 30 portfolio-holder dashboards -> /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1/portfolio_holders (manifest.json written)
+[INFO] Connected to PostgreSQL (temp_user@149.28.134.54/order_management_copy) for upload -> tech_team_outputs.ph_task
+[INFO]   UPDATED  Bietrick             task_id=PSLD_Bietrick_stock_Dashboard-V1         (11483423 bytes)
+[INFO]   UPDATED  Abinayaa             task_id=PSLD_Abinayaa_stock_Dashboard-V1         (494054 bytes)
+[INFO]   UPDATED  Akalika              task_id=PSLD_Akalika_stock_Dashboard-V1          (198352 bytes)
+[INFO]   UPDATED  Akanila              task_id=PSLD_Akanila_stock_Dashboard-V1          (395463 bytes)
+[INFO]   UPDATED  Arudchelvi           task_id=PSLD_Arudchelvi_stock_Dashboard-V1       (387155 bytes)
+[INFO]   UPDATED  Dilakshiga           task_id=PSLD_Dilakshiga_stock_Dashboard-V1       (127679 bytes)
+[INFO]   UPDATED  Dilani               task_id=PSLD_Dilani_stock_Dashboard-V1           (410615 bytes)
+[INFO]   UPDATED  Illakkiya            task_id=PSLD_Illakkiya_stock_Dashboard-V1        (339963 bytes)
+[INFO]   UPDATED  Jasmini              task_id=PSLD_Jasmini_stock_Dashboard-V1          (932023 bytes)
+[INFO]   UPDATED  Jathisha             task_id=PSLD_Jathisha_stock_Dashboard-V1         (254831 bytes)
+[INFO]   UPDATED  Jubista              task_id=PSLD_Jubista_stock_Dashboard-V1          (333863 bytes)
+[INFO]   UPDATED  mothajini            task_id=PSLD_mothajini_stock_Dashboard-V1        (347517 bytes)
+[INFO]   UPDATED  Nithushana           task_id=PSLD_Nithushana_stock_Dashboard-V1       (293514 bytes)
+[INFO]   UPDATED  paulr                task_id=PSLD_paulr_stock_Dashboard-V1            (598945 bytes)
+[INFO]   UPDATED  prasath              task_id=PSLD_prasath_stock_Dashboard-V1          (639781 bytes)
+[INFO]   UPDATED  preethi              task_id=PSLD_preethi_stock_Dashboard-V1          (465481 bytes)
+[INFO]   UPDATED  Ramsika              task_id=PSLD_Ramsika_stock_Dashboard-V1          (121823 bytes)
+[INFO]   UPDATED  Renuha               task_id=PSLD_Renuha_stock_Dashboard-V1           (366146 bytes)
+[INFO]   UPDATED  Saranya              task_id=PSLD_Saranya_stock_Dashboard-V1          (237882 bytes)
+[INFO]   UPDATED  Sarbavi              task_id=PSLD_Sarbavi_stock_Dashboard-V1          (146676 bytes)
+[INFO]   UPDATED  Shanthini            task_id=PSLD_Shanthini_stock_Dashboard-V1        (236595 bytes)
+[INFO]   UPDATED  shimee               task_id=PSLD_shimee_stock_Dashboard-V1           (1157993 bytes)
+[INFO]   UPDATED  thanusha             task_id=PSLD_thanusha_stock_Dashboard-V1         (112981 bytes)
+[INFO]   UPDATED  Tharshana            task_id=PSLD_Tharshana_stock_Dashboard-V1        (346011 bytes)
+[INFO]   UPDATED  Tharsiga(nelli)      task_id=PSLD_Tharsiga(nelli)_stock_Dashboard-V1  (483763 bytes)
+[INFO]   UPDATED  Tharsika(jaffna)     task_id=PSLD_Tharsika(jaffna)_stock_Dashboard-V1 (609700 bytes)
+[INFO]   UPDATED  Theepana             task_id=PSLD_Theepana_stock_Dashboard-V1         (445269 bytes)
+[INFO]   UPDATED  Thojika              task_id=PSLD_Thojika_stock_Dashboard-V1          (450047 bytes)
+[INFO]   UPDATED  thuwaraga            task_id=PSLD_thuwaraga_stock_Dashboard-V1        (792188 bytes)
+[INFO]   UPDATED  utharsika            task_id=PSLD_utharsika_stock_Dashboard-V1        (1088214 bytes)
+[INFO]   UPDATED  Vaishnavi            task_id=PSLD_Vaishnavi_stock_Dashboard-V1        (133052 bytes)
+[INFO] Upload summary: generated=31 uploaded=31 inserted=0 updated=31 failed=0 missing=0 duplicates=0 duration=16.10s
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
+[INFO] Refresh completed successfully
+RUN END       : 2026-07-09 18:00:50 +0530
+DURATION      : 49s
+GENERATED     : 31
+UPLOADED      : 31
+INSERTED      : 0
+UPDATED       : 31
+FAILED        : 0
+EXIT CODE     : 0
+FINAL STATUS  : SUCCESS
+

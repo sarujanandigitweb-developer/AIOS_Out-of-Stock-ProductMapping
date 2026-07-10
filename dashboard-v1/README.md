@@ -115,8 +115,13 @@ Notes:
 reusing the **same** `DB_CONFIG` (no duplicate credentials):
 
 - **Step 1** — the common dashboard → `assigned_user = 'Bietrick'`.
-- **Step 2** — every Portfolio Holder → `assigned_user = <canonical PH name>` (the
-  existing `norm_holder` names; no second mapping).
+- **Step 2** — every Portfolio Holder → `assigned_user = <EXACT raw DB user_name>`,
+  taken verbatim from `order_transaction.user_name` (identical to
+  `analytics.ph_segment.user_name`, the Portfolio-Holder/category source of truth).
+  The generation step records this raw value per dashboard in `manifest.json`
+  (`assigned_user`), and the upload uses it **as-is** — NO `NAME_MAP`, NO `norm_holder`,
+  no casing/space/bracket change. `norm_holder` is used only for the dashboard's
+  display label and file name, never for `assigned_user`.
 - Fields: `project_name='Portfolio Stock Level Dashboard'`, `project_code='PSLD'`,
   `task_name='Amazon Stock Level Dashboard'`, `task_id='PSLD_<name>_stock_Dashboard-V1'`,
   `team='Technical'`, `developer='Sarujanan'`, `phase_level=1`, `version_level=1`,

@@ -241,6 +241,17 @@ def generate_holder_dashboards(template_html, base_rows, updated_at):
     manifest, valid_files = [], set()
     for h in holders:
         filtered = [r for r in base_rows if norm_holder(r["holder_raw"]) == h]
+        # EXACT raw Portfolio-Holder name as stored in the database
+        # (order_transaction.user_name == analytics.ph_segment.user_name). This is
+        # the value the DB upload MUST use verbatim for assigned_user — never the
+        # normalized display name. No NAME_MAP / norm_holder is applied to it.
+        raw_counts = {}
+        for r in filtered:
+            raw_counts[r["holder_raw"]] = raw_counts.get(r["holder_raw"], 0) + 1
+        assigned_user_raw = sorted(raw_counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        if len(raw_counts) > 1:
+            log.warning("Holder '%s' groups multiple raw DB names %s -> assigned_user='%s'",
+                        h, sorted(raw_counts), assigned_user_raw)
         hdata, hmp = build_dashboard_data(filtered, updated_at)   # SAME calculations
         block = _data_block(hdata)
         hhtml = re.sub(pattern, lambda _m: block, template_html, count=1, flags=re.DOTALL)
@@ -251,7 +262,8 @@ def generate_holder_dashboards(template_html, base_rows, updated_at):
         _atomic_write(os.path.join(PH_DIR, fname), hhtml)
         valid_files.add(fname)
         manifest.append({
-            "portfolio_holder": h,            # canonical PH name (for the next phase / DB key)
+            "portfolio_holder": h,            # normalized display name (dashboard label / filename)
+            "assigned_user":    assigned_user_raw,  # EXACT raw DB user_name -> ph_task.assigned_user
             "file_name":        fname,        # generated file name
             "file_path":        os.path.join("portfolio_holders", fname),
             "generated_at":     generated_at, # generated timestamp
@@ -375,7 +387,10 @@ def main():
     if os.getenv("DASHBOARD_UPLOAD", "1") != "0":
         try:
             import upload_stock_dashboards as up
-            s = up.upload_all(DB_CONFIG, HTML_FILE, PH_DIR)
+            # assigned_user comes straight from the DB (raw order_transaction.user_name);
+            # pass the sku -> raw user_name map from this run's rows (no re-query, no NAME_MAP).
+            sku_user_map = {r["sku"]: r["holder_raw"] for r in base_rows}
+            s = up.upload_all(DB_CONFIG, HTML_FILE, PH_DIR, sku_user_map=sku_user_map)
             log.info("Upload phase: uploaded=%d inserted=%d updated=%d failed=%d (of %d generated)",
                      s["uploaded"], s["inserted"], s["updated"], s["failed"], s["generated"])
             if s["failed"]:
