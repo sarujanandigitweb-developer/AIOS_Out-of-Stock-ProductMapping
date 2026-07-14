@@ -231,14 +231,35 @@ def build_product_detail(cur, detail_sql, skus):
         # Per-site titles are embedded so the Product Detail card can apply the SAME
         # location-aware chain as get_title(); "title" is the ALL-marketplace default.
         uk_t, us_t, de_t, g_t = r["uk_title"], r["us_title"], r["de_title"], r["gtitle"]
+
+        # Variations chips — same parse as product_detail_card.py: selected_variations is a
+        # JSON list of {"name": ..., "value": ...}; keep the entries that have a value.
+        variations = []
+        try:
+            for v in (json.loads(r["variations"]) if r["variations"] else []):
+                if isinstance(v, dict) and str(v.get("value") or "").strip():
+                    variations.append({"name": str(v.get("name") or "").strip(),
+                                       "value": str(v.get("value")).strip()})
+        except Exception:
+            variations = []
+
+        # Image gallery — the card renders [main_image_url] + sub_images (deduped), so send
+        # the SKU's OTHER distinct product images. (No product_sub_images table exists.)
+        main_img = r["image_url"] or ""
+        sub_images = [u for u in (r["sub_images"] or []) if u and u != main_img]
+
         detail[r["sku"]] = {
             "sku": r["sku"],
             "title":    get_title(uk_t, us_t, de_t, g_t, "ALL") or r["sku"],
             "uk_title": uk_t or "", "us_title": us_t or "", "de_title": de_t or "", "gtitle": g_t or "",
             "asin": r["asin"] or "",
-            "image_url": r["image_url"] or "", "price": _flt(r["price"]), "currency": r["currency"] or "GBP",
+            "image_url": main_img, "price": _flt(r["price"]), "currency": r["currency"] or "GBP",
             "status": r["status"] or "", "description": r["description"] or "", "channel": r["channel"] or "amazon",
             "uk_asin": r["uk_asin"] or "", "us_asin": r["us_asin"] or "", "de_asin": r["de_asin"] or "",
+            # real per-site listing URLs (listing_url is now a populated column)
+            "uk_listing_url": r["uk_listing_url"] or "", "us_listing_url": r["us_listing_url"] or "",
+            "de_listing_url": r["de_listing_url"] or "", "listing_url": r["listing_url"] or "",
+            "variations": variations, "sub_images": sub_images,
             "stock_by_loc": {"UK": _int(r["uk_stock"]), "US": _int(r["us_stock"]), "Germany": _int(r["de_stock"])},
             "stock": _int(r["total_stock"]), "sold_7d": _int(r["sold_7d"]), "sold_30d": _int(r["sold_30d"]),
             "holder": norm_holder(r["holder"]) if r["holder"] else "", "bullet_points": bullets,
@@ -359,6 +380,8 @@ def generate_holder_dashboards(template_html, base_rows, updated_at, remap, prod
         fname = ph_slug(h) + "_stock_dashboard.html"
         _atomic_write(os.path.join(PH_DIR, fname), hhtml)
         valid_files.add(fname)
+        # remap_count = this holder's remap rows across every location (UK + US + Germany).
+        remap_count = sum(hremap[loc]["total"] for loc in REMAP_LOCATIONS if loc in hremap)
         manifest.append({
             "portfolio_holder": h,                  # normalized display name (dashboard label / filename)
             "assigned_user":    assigned_user_raw,  # EXACT raw DB user_name -> ph_task.assigned_user
@@ -366,10 +389,11 @@ def generate_holder_dashboards(template_html, base_rows, updated_at, remap, prod
             "file_path":        os.path.join("portfolio_holders", fname),
             "generated_at":     generated_at,
             "total_skus":       hmp["ALL"]["TOTAL"],
-            "critical":         hmp["ALL"]["CRITICAL"],
+            "remap_count":      remap_count,
+            "critical_count":   hmp["ALL"]["CRITICAL"],
         })
-        log.info("  PH dashboard V2: %-22s -> %-42s (%d SKUs, %d critical, remap UK=%d)",
-                 h, fname, hmp["ALL"]["TOTAL"], hmp["ALL"]["CRITICAL"], hremap.get("UK", {}).get("total", 0))
+        log.info("  PH dashboard V2: %-22s -> %-42s (%d SKUs, %d critical, %d remap rows)",
+                 h, fname, hmp["ALL"]["TOTAL"], hmp["ALL"]["CRITICAL"], remap_count)
 
     # Remove stale dashboards for holders that no longer exist (auto de-provision) — as in V1.
     removed = []

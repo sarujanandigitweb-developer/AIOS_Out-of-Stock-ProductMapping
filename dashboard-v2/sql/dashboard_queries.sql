@@ -131,18 +131,71 @@ SELECT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS update
 -- =============================================================================
 
 -- @query: t_av_build
--- Amazon variant hierarchy (parent_sku + colour) reconstructed ONCE from
--- variation_product (joined to listing_data on child_id). Small (~thousands of rows).
--- Built as a TEMP table so the per-location remap query joins it without recomputing.
+-- Amazon variant hierarchy = the amazon_variants table of db_sync.py, rebuilt from
+-- public.listing_data (which now carries parent_sku + selected_variations + listing_url).
+--
+-- This reproduces db_sync.sync_amazon_variants() EXACTLY, including its deduplication,
+-- because a SKU can legitimately sit under SEVERAL parent_sku families (10,683 SKUs do;
+-- one sits under 44). Picking the wrong family would pull siblings from the wrong product.
+--
+--   source filter : which_channel_name='amazon' AND is_deleted=0 AND is_ended=0
+--                   AND parent_sku <> '' AND mapped_sku <> ''      (db_sync:350-351, 617-629)
+--   colour        : selected_variations JSON -> the element whose name='color'  (db_sync:696-706)
+--   ONE row per mapped_sku, lowest score wins  (db_sync:709-727):
+--       score = (site_rank, -same_parts_siblings, has_color)
+--       site_rank            : UK=0, US=1, Germany=2, Ireland=9, other=5   (db_sync:656)
+--       same_parts_siblings  : # of UK single-unit members of (parent_sku, parts),
+--                              multipacks (\d+PK) excluded so bundle families cannot beat
+--                              the correct single-unit family              (db_sync:662-679)
+--       has_color            : 0 if a colour was parsed, else 1 (tiebreak) (db_sync:714)
 CREATE TEMP TABLE t_av ON COMMIT DROP AS
+WITH amz AS (
+    SELECT COALESCE(NULLIF(TRIM(mapped_sku),''), TRIM(sku)) AS mapped_sku,
+           TRIM(parent_sku)                                 AS parent_sku,
+           COALESCE(ref_id,'')                              AS asin,
+           market_place,
+           -- colour from the selected_variations JSON: [{"name":"color","value":"..."}]
+           COALESCE((
+             SELECT TRIM(e->>'value')
+             FROM jsonb_array_elements(
+                    CASE WHEN selected_variations ~ '^\s*\[' THEN selected_variations::jsonb ELSE '[]'::jsonb END
+                  ) AS e
+             WHERE lower(e->>'name') = 'color' AND NULLIF(TRIM(e->>'value'),'') IS NOT NULL
+             LIMIT 1), '')                                  AS color
+    FROM listing_data
+    WHERE lower(which_channel_name) = 'amazon'
+      AND is_deleted = 0 AND is_ended = 0
+      AND parent_sku IS NOT NULL AND TRIM(parent_sku) <> ''
+      AND COALESCE(NULLIF(TRIM(mapped_sku),''), TRIM(sku)) <> ''
+),
+scored AS (
+    SELECT mapped_sku, parent_sku, asin, color, market_place,
+           CASE market_place WHEN 'UK' THEN 0 WHEN 'US' THEN 1
+                             WHEN 'Germany' THEN 2 WHEN 'Ireland' THEN 9 ELSE 5 END AS site_rank,
+           array_length(string_to_array(mapped_sku,'+'),1)                          AS parts,
+           CASE WHEN color <> '' THEN 0 ELSE 1 END                                  AS has_color
+    FROM amz
+),
+-- UK single-unit members per (parent_sku, parts) — multipacks excluded (db_sync:662-679)
+family_parts_count AS (
+    SELECT parent_sku, parts, count(DISTINCT mapped_sku) AS n
+    FROM scored
+    WHERE site_rank = 0 AND upper(mapped_sku) !~ '\d+PK'
+    GROUP BY parent_sku, parts
+)
 SELECT mapped_sku, parent_sku, asin, color FROM (
-    SELECT COALESCE(NULLIF(TRIM(ld.mapped_sku),''),TRIM(ld.sku)) AS mapped_sku,
-           TRIM(vp.parent_sku) AS parent_sku, ld.ref_id AS asin,
-           COALESCE((regexp_match(vp.selected_variations,'"?colou?r"?\s*[:=]\s*"?([^",}]+)'))[1],'') AS color,
-           row_number() OVER (PARTITION BY COALESCE(NULLIF(TRIM(ld.mapped_sku),''),TRIM(ld.sku))
-                              ORDER BY (vp.selected_variations IS NULL), length(COALESCE(ld.ref_id,'')) DESC) AS rn
-    FROM variation_product vp JOIN listing_data ld ON ld.id = vp.child_id
-    WHERE vp.parent_sku IS NOT NULL AND TRIM(vp.parent_sku) <> '') z WHERE rn=1;
+    SELECT s.mapped_sku, s.parent_sku, s.asin, s.color,
+           row_number() OVER (
+             PARTITION BY s.mapped_sku
+             ORDER BY s.site_rank ASC,                       -- 1. UK beats Ireland/other
+                      COALESCE(f.n,0) DESC,                  -- 2. most same-parts siblings
+                      s.has_color ASC,                       -- 3. has colour
+                      s.parent_sku                           -- deterministic tiebreak
+           ) AS rn
+    FROM scored s
+    LEFT JOIN family_parts_count f
+           ON f.parent_sku = s.parent_sku AND f.parts = s.parts
+) z WHERE rn = 1;
 CREATE INDEX ON t_av (mapped_sku);
 CREATE INDEX ON t_av (parent_sku);
 
@@ -284,6 +337,8 @@ SELECT ld.effective_sku AS sku,
        ld.asin, ld.main_image_url AS image_url, ld.price, ld.currency,
        ld.status, ld.product_description AS description, ld.which_channel_name AS channel,
        ld.uk_asin, ld.us_asin, ld.de_asin,
+       ld.uk_listing_url, ld.us_listing_url, ld.de_listing_url, ld.listing_url,
+       ld.variations, ld.sub_images,
        COALESCE(b.uk,0) AS uk_stock, COALESCE(b.us,0) AS us_stock,
        COALESCE(b.de,0) AS de_stock, COALESCE(b.total,0) AS total_stock,
        COALESCE(b.s7,0) AS sold_7d, COALESCE(b.s30,0) AS sold_30d,
@@ -301,11 +356,30 @@ FROM (
            MAX(ref_id) FILTER (WHERE market_place='UK')      AS uk_asin,
            MAX(ref_id) FILTER (WHERE market_place='US')      AS us_asin,
            MAX(ref_id) FILTER (WHERE market_place='Germany') AS de_asin,
+           -- listing_url is now a real column: keep the per-site URL, as
+           -- product_detail_card.py does with COALESCE(ept_loc, ept_uk, ept_us, ep.listing_url)
+           MAX(listing_url) FILTER (WHERE market_place='UK')      AS uk_listing_url,
+           MAX(listing_url) FILTER (WHERE market_place='US')      AS us_listing_url,
+           MAX(listing_url) FILTER (WHERE market_place='Germany') AS de_listing_url,
+           MAX(listing_url) FILTER (WHERE rn=1)                   AS listing_url,
+           -- colour / variations for the card's variation chips (selected_variations JSON)
+           MAX(variations)  FILTER (WHERE rn_var=1)               AS variations,
+           -- image gallery: the SKU's other distinct product images (no product_sub_images
+           -- table exists and image_id/image_pos/img_type/alt_text are entirely NULL, so the
+           -- gallery is built from the distinct main_image_url of the SKU's other listings)
+           (ARRAY_REMOVE(ARRAY_AGG(DISTINCT main_image_url) FILTER (
+                WHERE main_image_url IS NOT NULL AND main_image_url <> ''), NULL)) AS sub_images,
            MIN(id)     FILTER (WHERE rn_bp=1)       AS listing_id
     FROM (
         SELECT COALESCE(NULLIF(TRIM(l.mapped_sku),''),TRIM(l.sku)) AS effective_sku,
                l.id, l.ref_id, l.title, l.main_image_url, l.price, l.currency, l.status,
-               l.product_description, l.which_channel_name, l.market_place,
+               l.product_description, l.which_channel_name, l.market_place, l.listing_url,
+               NULLIF(TRIM(l.selected_variations),'') AS variations,
+               row_number() OVER (PARTITION BY COALESCE(NULLIF(TRIM(l.mapped_sku),''),TRIM(l.sku))
+                                  ORDER BY (l.selected_variations IS NULL),
+                                           (TRIM(COALESCE(l.selected_variations,'')) IN ('','[]','""')),
+                                           CASE l.market_place WHEN 'UK' THEN 0 WHEN 'US' THEN 1
+                                                               WHEN 'Germany' THEN 2 ELSE 3 END, l.id) AS rn_var,
                -- title/asin/status/channel: prefer the UK -> US -> Germany listing (as
                -- product_detail_card.py does with COALESCE(ept_loc, ept_uk, ept_us, ep)),
                -- otherwise the longest title. Without this a foreign-market row (e.g. Poland)
