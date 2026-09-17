@@ -1,297 +1,225 @@
-# LEDs One — Stock Level Dashboard
+# Portfolio Stock Level Dashboard (PSLD)
 
-A real-time inventory management dashboard for LEDs One e-commerce operations. Tracks stock levels, sales velocity, and remap suggestions across UK, US, and Germany Amazon marketplaces.
+A per-Portfolio-Holder inventory dashboard for LEDs One Amazon operations. For every
+SKU a holder owns it shows stock on hand per marketplace (UK / US / Germany), the real
+sales velocity, days of stock remaining, and a stock-health status — so holders reorder
+before a listing goes out of stock. **Dashboard V2** adds **Remap**: when a product is
+out of stock, it suggests an in-stock alternative to sell instead.
 
----
-
-## Overview
-
-This system syncs inventory and listing data from a remote MySQL database into a local PostgreSQL database every 20 minutes. A Flask web application reads from PostgreSQL and serves a real-time stock dashboard and remap engine to portfolio holders.
-
-```
-MySQL (remote 149.28.134.54:3307)
-  └── db_sync.py (every 20 min via OpenClaw cron)
-        └── PostgreSQL (local stock_level db)
-              └── Flask app (port 8080)
-                    ├── /                  Stock Dashboard
-                    ├── /remap             Remap Engine
-                    └── /product-detail-card  Product Detail
-```
+> **Project code:** `PSLD` · **Developer:** G. Sarujanan · **Team:** Technical
+> This project was formerly built as a Flask web app under the code **OSPM** (see
+> [§ Legacy / original implementation](#legacy--original-implementation)). The **live
+> system today is the standalone HTML pipeline** described below — no Flask, no MySQL,
+> no local PostgreSQL.
 
 ---
 
-## Project Structure
+## 1. What runs today (at a glance)
 
 ```
-/opt/openclaw/stock_level/
-├── scripts/
-│   ├── dashboard_server.py      Flask app — stock dashboard UI + API
-│   ├── remap_server.py          Remap engine — OOS suggestions + product detail
-│   ├── product_detail_card.py   Full product detail page (landscape view)
-│   └── db_sync.py               MySQL → PostgreSQL sync (runs every 20 min)
-├── config/
-│   └── stock_dashboard.yaml     Database credentials + threshold config
-└── logs/
-    ├── db_sync.log
-    └── stock_dashboard.log
+Company PostgreSQL (order_management_copy @ 149.28.134.54:5435, user temp_user)
+   │  direct psycopg2 (no MCP, no MySQL, no Flask)
+   ▼
+refresh_stock_dashboard.py   ── builds one JSON data block ──┐
+   │                                                         │
+   ├─ common  stock_dashboard.html   (all holders)           │ embedded between
+   ├─ per-holder portfolio_holders/<name>_stock_dashboard.html   <!-- DASHBOARD_DATA_START/END -->
+   │                                                         │
+   ▼                                                         ▼
+upload_stock_dashboards.py  ── UPSERT html into ──►  tech_team_outputs.ph_task
+   (V1 only; hourly via cron)                        (one row per assigned_user)
 ```
+
+The browser opens a **standalone HTML file** and reads its embedded
+`EMBEDDED_DASHBOARD_DATA` through a built-in `fetch()` shim. It never connects to a
+database and needs no server.
+
+| Deliverable | Folder | Status | Refresh | Uploads to `ph_task`? |
+|---|---|---|---|---|
+| **Dashboard V1** — stock dashboard | [`dashboard-v1/`](dashboard-v1/) | **LIVE** | **hourly cron** | **Yes** |
+| **Dashboard V2** — stock + Remap + Product Detail | [`dashboard-v2/`](dashboard-v2/) | Built & validated | **manual** | No (by design) |
+
+Full per-folder docs: **[dashboard-v1/README.md](dashboard-v1/README.md)** and
+**[dashboard-v2/README.md](dashboard-v2/README.md)**.
 
 ---
 
-## Features
+## 2. Features
 
-### Stock Dashboard (`/`)
-- Live stock levels per SKU across UK, US, Germany, All Markets
-- Status classification: CRITICAL / LOW / HEALTHY / OVERSTOCKED / NO DATA
-- Portfolio holder filtering with critical count badges
-- Search by SKU or product name
-- Auto-refresh every 20 minutes with server-based stale detection
-- gzip compressed API responses (87% payload reduction)
-- SessionStorage caching for instant page navigation
+### Dashboard V1 — Stock Dashboard
+- Stock per SKU across **UK / US / Germany / All Markets**.
+- Status classification: **CRITICAL / LOW / HEALTHY / OVERSTOCKED / NO DATA**.
+- Sales velocity from a 7/14/30-day waterfall; days-of-stock remaining.
+- Grouped by **Portfolio Holder**; worst-first sorting (CRITICAL at the top).
+- Search by SKU / product name; per-marketplace filter.
+- A **standalone per-holder dashboard** is generated for every holder, showing only
+  their own SKUs; new holders are picked up automatically and leavers' files removed.
 
-### Remap Engine (`/remap`)
-- Shows OOS (out of stock) SKUs that need remapping
-- Suggests best same-holder sibling SKU with available stock
-- 3-level sibling matching priority:
-  - P1: Same base SKU + same parts count (same product, different color)
-  - P2: Different base SKU + same parts count (same bundle type)
-  - P3: Any sibling with stock (last resort)
-- Sibling suggestions are same-holder only (no cross-holder remaps)
-- Location-specific (UK / US / Germany)
-
-### Product Detail Card (`/product-detail-card`)
-- Full landscape comparison of OOS product vs suggested replacement
-- Images, bullet points, pricing, stock by location
-- Amazon listing links per marketplace
+### Dashboard V2 — adds Remap + Product Detail
+- Everything in V1, **plus** a Remap view: for each out-of-stock SKU (per UK / US /
+  Germany) it suggests an in-stock alternative (same colour family, healthy stock),
+  showing the suggested SKU, stock, colour, ASIN and name.
+- **Product Detail** card per SKU (image, title, description, bullet points, price,
+  stock-by-location) — reproduces the original `scripts/product_detail_card.py`.
 
 ---
 
-## Status Classification Logic
+## 3. Business rules (summary)
+
+The exact thresholds and their code locations are the single source of truth in
+**[BUSINESS_RULES.md](BUSINESS_RULES.md)**. Summary:
 
 ```python
-# Sales velocity waterfall
-if sold_7d  >= 7: avg = sold_7d  / 7
-if sold_14d >= 7: avg = sold_14d / 14
-if sold_30d >= 7: avg = sold_30d / 30
-else:             avg = 0  # NO DATA
+# Sales velocity waterfall (a window needs >= 7 units to be trusted)
+if   sold_7d  >= 7: avg = sold_7d  / 7
+elif sold_14d >= 7: avg = sold_14d / 14
+elif sold_30d >= 7: avg = sold_30d / 30
+else:               avg = 0            # -> NO DATA
 
-# Status from days remaining
-days = stock / avg
-if avg == 0:      status = "NO DATA"
-if days <= 7:     status = "CRITICAL"
-if days <= 21:    status = "LOW"
-if days <= 90:    status = "HEALTHY"
-else:             status = "OVERSTOCKED"
+# Status from days remaining (= stock / avg)
+avg == 0        -> NO DATA
+days <= 7       -> CRITICAL
+days <= 21      -> LOW
+days <= 90      -> HEALTHY
+else            -> OVERSTOCKED
 ```
+
+- **Out-of-stock (Remap):** stock `<= 5`. **Alternative must have** stock `> 10`, in the
+  **same location** and belonging to the **same portfolio holder**.
+- **Remap suggestion ladder:** `COALESCE(P0, P1, P2, P3)`. **P0** (primary, colour-code
+  SKU matcher) resolves the suggestion without needing `parent_sku`; P1/P2/P3 are the
+  `parent_sku` parts-count tiers (kept for completeness).
+- **Title chain (location-aware):** UK → `uk,us,de,global`; US → `us,uk,de,global`;
+  Germany → `de,uk,us,global`.
 
 ---
 
-## Database Architecture
+## 4. Repository structure
 
-### MySQL Source (149.28.134.54:3307)
+```text
+PH_Out-of-Stock-Product-Mapping/
+├── dashboard-v1/                     ★ LIVE — stock dashboard pipeline
+│   ├── refresh_stock_dashboard.py    build data + common + per-holder HTML, then upload
+│   ├── upload_stock_dashboards.py    UPSERT dashboards into tech_team_outputs.ph_task
+│   ├── run_hourly.sh                 cron wrapper (lock + logging; self-locating path)
+│   ├── sql/dashboard_queries.sql     base_product_dataset, updated_at
+│   ├── stock_dashboard.html          generated common dashboard
+│   ├── portfolio_holders/            generated per-holder dashboards + manifest.json
+│   ├── logs/                         dashboard_refresh.log, cron.log
+│   └── README.md
+├── dashboard-v2/                     stock + Remap + Product Detail (manual refresh)
+│   ├── refresh_stock_dashboard.py    V1 datasets + remap + productDetail
+│   ├── sql/dashboard_queries.sql     + t_av_build, remap_dataset, product_detail_dataset
+│   ├── stock_dashboard.html          generated common V2 dashboard
+│   ├── portfolio_holders/            generated per-holder V2 dashboards + manifest.json
+│   └── README.md
+├── scripts/                          ORIGINAL reference implementation (OSPM, Flask) —
+│   ├── db_sync.py                    business logic reproduced by v1/v2; NOT run in prod
+│   ├── dashboard_server.py           (see § Legacy / original implementation)
+│   ├── remap_server.py
+│   ├── product_detail_card.py
+│   └── stock_dashboard_writer.py
+├── daily_works_logs/                 dated daily work records (PSLD, D01–D04) — archival
+├── docs/
+│   ├── evidence/                     dated deliverable records (OSPM, D01–D11) — archival
+│   └── requirements/REQ-01.md        original requirement — archival
+├── config/, data/, deploy/           LEGACY assets from the OSPM Flask system (not used)
+├── README.md                         this file
+├── START-HERE.md                     orientation + reading order
+├── ARCHITECTURE.md                   how the pieces fit together
+├── BUSINESS_RULES.md                 authoritative thresholds + rules
+├── DEPLOYMENT.md                     how it is scheduled / operated
+├── HANDOVER.md                       status, gaps, next steps
+├── CHANGELOG.md                      milestone log
+├── skills.md                         developer skills portfolio (OSPM-phase assessment)
+└── tests/README.md                   test gap + priority targets
+```
 
-| Database | Table | Description |
-|---|---|---|
-| centralizer | location_wise_inv_stock | Stock per SKU per location |
-| listing_management | ebay_products | Product listings (Amazon/eBay/Shopify) |
-| order_management | order_item_info | Order line items |
-| order_management | ph_cate_products | Portfolio holder assignments |
-| order_management | ph_categories | Holder category groups |
+> The root `dashboard.html` and `stock_dashboard.html` files are **old standalone
+> exports** from July 2026 kept for reference. The live artifacts are the ones inside
+> `dashboard-v1/` (and `dashboard-v2/`). The folder `dashboard-v2 remap one option/` is a
+> superseded experiment — not part of the pipeline.
 
-### PostgreSQL (local stock_level db)
+---
 
-| Table | Description |
+## 5. Database
+
+Everything reads from **one** company PostgreSQL database over a direct connection —
+there is no local database and nothing is synced from MySQL any more.
+
+| Setting | Value |
 |---|---|
-| location_wise_inv_stock | Stock per SKU per location (synced) |
-| orders | Orders last 30 days |
-| order_item_info | Order line items last 30 days |
-| ebay_products | Active listings — one row per effective_sku |
-| ebay_product_titles | Site-specific titles (UK / US / Germany) |
-| ph_mapping | SKU to holder name mapping |
-| amazon_variants | Product family groupings for remap |
-| dashboard_cache | Pre-computed status per SKU per location |
-| dashboard_cache_staging | Zero-downtime swap staging table |
-| product_bullet_points | Bullet points for product detail page |
-| product_sub_images | Sub images for product detail page |
+| host | `149.28.134.54` |
+| port | `5435` |
+| dbname | `order_management_copy` |
+| user | `temp_user` |
+| schema | `public` (upload target: `tech_team_outputs.ph_task`) |
+
+Credentials are read from environment variables with built-in defaults; see
+[dashboard-v1/README.md § 1](dashboard-v1/README.md). Main source tables:
+`location_wise_inv_stock` (stock), `order_transaction` (sales velocity + the
+`user_name` that is the Portfolio Holder), `listing_data` (Amazon listing + titles +
+images), plus `variation_product` / `listing_data.parent_sku` for the Remap ladder.
+
+**Inclusion rule** (one row per SKU): `stock ∩ portfolio-holder ∩ active Amazon listing`.
 
 ---
 
-## effective_sku Pattern
+## 6. Upload target — `tech_team_outputs.ph_task` (V1 only)
 
-Products in MySQL `ebay_products` can have `mapped_sku` (warehouse SKU) or only `sku` (listing SKU). The system uses `effective_sku` for all lookups:
+`upload_stock_dashboards.py` writes each generated dashboard into the task feed table:
 
-```
-effective_sku = mapped_sku  if mapped_sku exists and not empty
-              = sku          if mapped_sku is NULL (fallback)
-```
+- **Common dashboard** → `assigned_user = 'Bietrick'`.
+- **Each Portfolio Holder** → `assigned_user =` the **exact raw** `order_transaction.user_name`
+  (identical to `analytics.ph_segment.user_name`). It is used **verbatim** — no `NAME_MAP`,
+  no `norm_holder`, no casing/space/bracket change. (`norm_holder` is only for the display
+  label and file name.)
+- Fixed fields: `project_name='Portfolio Stock Level Dashboard'`, `project_code='PSLD'`,
+  `task_name='Amazon Stock Level Dashboard'`, `task_id='PSLD_<assigned_user>_stock_Dashboard-V1'`,
+  `team='Technical'`, `developer='Sarujanan'`, `version_status='released'`,
+  `assigned_user_team='ph_priors'`.
+- **Idempotent UPSERT** keyed on `(project_code='PSLD', assigned_user)`: updates the
+  existing PSLD row or inserts a new one; never touches `action_took_*` or other projects'
+  rows.
 
-This is implemented as two separate MySQL queries (not COALESCE) for performance — MySQL cannot use indexes on computed expressions.
-
----
-
-## Sync Architecture
-
-Sync runs every 20 minutes via OpenClaw cron. Steps run sequentially:
-
-| Step | Function | Time | Notes |
-|---|---|---|---|
-| 1 | sync_location_wise_inv_stock | 8–16s | 129,166 rows |
-| 2 | sync_orders | 2–4s | Last 30 days |
-| 3 | sync_order_item_info | 2–5s | Last 30 days |
-| 4 | sync_ebay_products | 80–100s | 49,284 rows — 2 fast queries |
-| 5 | sync_ebay_product_titles | 15–20s | 42,557 rows — 2 fast queries |
-| 6 | sync_ph_mapping | 2–4s | 12,732 rows |
-| 7 | sync_amazon_variants | 8–12s | 33,459 rows — 2 fast queries |
-| 8 | **sync_dashboard_cache** | 2–4s | **Dashboard fresh at ~66s** |
-| 9 | sync_bullet_points | 55–72s | Product detail only |
-| 10 | sync_sub_images | 35–45s | Product detail only |
-| **Total** | | **210–280s** | |
-
-Dashboard and Remap pages are fully up to date after Step 8 (~66s). Steps 9–10 only affect the product detail card.
+Dashboard V2 does **not** upload to `ph_task` (deferred by design).
 
 ---
 
-## Amazon Variants Parent SKU Selection
-
-When a product appears in multiple Amazon families, the correct family is selected using this priority:
-
-1. **Site rank** — UK beats Ireland/other sites (UK=0, US=1, Germany=2, Ireland=9)
-2. **Most same-parts single-unit siblings** — family with most color variants of same product type wins. Multi-pack SKUs (2PK, 3PK, 5PK) are excluded from count
-3. **Has color** — tiebreaker
-
-This prevents Ireland listings from contaminating UK parent SKU groupings, and prevents bundle/multi-pack families from winning over the correct single-unit family.
-
----
-
-## Remap Sibling Matching
-
-The remap engine uses parts count (number of `+` segments in SKU) to match product types:
-
-| OOS SKU | Parts | Matched with |
-|---|---|---|
-| `PLTEBC` | 1 | Other parts=1 siblings (same lamp, different color) |
-| `PLTEBC+WCWYBM` | 2 | Other parts=2 siblings (lamp + accessory bundle) |
-| `PLTEBC+WCWYBM+ICST64E27` | 3 | Other parts=3 siblings (lamp + accessory + bulb) |
-
-**Same-holder rule** — suggested SKU must belong to the same portfolio holder as the OOS product. Cross-holder remaps are not permitted.
-
----
-
-## Installation
-
-### Requirements
-
-```
-Python 3.8+
-PostgreSQL 13+
-OpenClaw (for cron scheduling)
-```
-
-### Python Dependencies
+## 7. How to run
 
 ```bash
-pip install flask psycopg2-binary pymysql pyyaml
+# One dependency
+pip install psycopg2-binary
+
+# Dashboard V1 — refresh + generate per-holder + upload to ph_task
+cd dashboard-v1 && python3 refresh_stock_dashboard.py
+#   generate without uploading:  DASHBOARD_UPLOAD=0 python3 refresh_stock_dashboard.py
+
+# Dashboard V2 — manual refresh only (no upload, no cron)
+cd dashboard-v2 && python3 refresh_stock_dashboard.py
 ```
 
-### Config File
-
-```yaml
-# /opt/openclaw/stock_level/config/stock_dashboard.yaml
-postgres:
-  host: localhost
-  port: 5432
-  dbname: stock_level
-  user: digit_web
-  password: your_password
-
-mysql:
-  host: 149.28.134.54
-  port: 3307
-  user: your_mysql_user
-  password: your_mysql_password
-
-stock_dashboard:
-  days_critical_threshold: 7
-  days_low_threshold: 21
-  days_overstock_threshold: 90
-```
-
-### First Run
-
-```bash
-# Create PostgreSQL tables and run initial sync
-/opt/openclaw/venv/bin/python3 /opt/openclaw/stock_level/scripts/db_sync.py
-
-# Verify
-PGPASSWORD='your_password' psql -U digit_web -d stock_level -h localhost -c "
-SELECT location, COUNT(*) AS skus FROM dashboard_cache GROUP BY location;"
-```
-
-### Start Dashboard
-
-```bash
-sudo systemctl start stock-dashboard-web
-```
+V1 runs automatically every hour from cron via `dashboard-v1/run_hourly.sh`. See
+**[DEPLOYMENT.md](DEPLOYMENT.md)** for the crontab line, logging, and operations.
 
 ---
 
-## API Endpoints
+## 8. Legacy / original implementation
 
-| Endpoint | Description |
-|---|---|
-| `GET /api/stock?marketplace=UK` | SKU table data (gzip compressed) |
-| `GET /api/all-summary?marketplace=UK` | Status counts + holder list + sync timestamp |
-| `GET /api/remap-suggestions?location=UK` | OOS SKUs with sibling suggestions |
-| `GET /api/remap-summary` | Critical counts per location (lightweight) |
-| `GET /api/product-detail?sku=X&location=UK` | Full product detail from PostgreSQL |
+The `scripts/` folder is the **original OSPM system**: a Flask web app
+(`dashboard_server.py` + `remap_server.py` + `product_detail_card.py`) served from a
+**local PostgreSQL** `stock_level` database that `db_sync.py` synced from a **remote
+MySQL** source every 20 minutes, delivered over a Cloudflare tunnel and scheduled by
+OpenClaw cron.
 
----
-
-## Manual Operations
-
-```bash
-# Manual sync
-time /opt/openclaw/venv/bin/python3 /opt/openclaw/stock_level/scripts/db_sync.py
-
-# Restart dashboard
-sudo systemctl restart stock-dashboard-web
-
-# Check sync logs
-tail -f /opt/openclaw/stock_level/logs/db_sync.log
-
-# Full re-sync (schema changes)
-PGPASSWORD='your_password' psql -U digit_web -d stock_level -h localhost \
-  -c "DROP TABLE IF EXISTS ebay_products; DROP TABLE IF EXISTS dashboard_cache;"
-time /opt/openclaw/venv/bin/python3 /opt/openclaw/stock_level/scripts/db_sync.py
-```
+That architecture is **no longer how the project runs.** The current standalone pipeline
+**reproduces the same business logic** (`sql/dashboard_queries.sql` mirrors
+`db_sync.py` + `dashboard_server.py` + `remap_server.py`), so `scripts/` remains the
+authoritative reference for the rules — but it is not deployed, and the `config/`,
+`data/`, and `deploy/` folders belong to it. The `docs/evidence/` records (D01–D11) and
+`skills.md` document that OSPM phase and are kept as archival history.
 
 ---
 
-## OpenClaw Cron
-
-```
-ID:       dc75e7ef-b4a5-40cb-b36f-27a9c4eab984
-Schedule: */20 * * * * @ Asia/Kolkata
-Session:  main
-Slack:    C0AV1DS5TR8
-```
-
----
-
-## SKU Counts (Current)
-
-| Table | Rows |
-|---|---|
-| dashboard_cache | 22,928 (5,732 SKUs × 4 locations) |
-| ebay_products | 49,284 |
-| ph_mapping | 12,732 |
-| amazon_variants | 33,459 |
-| ebay_product_titles | 42,557 |
-
----
-
-## Developer
-
-**G. Sarujanan** — LEDs One Operations  
-Project Code: `ospm`  
-Server: `192.168.18.94:8080`
+*Maintainer: G. Sarujanan — LEDs One Operations. Project code: `PSLD`.*

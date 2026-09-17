@@ -1,130 +1,112 @@
-# START HERE — LEDs One Stock & Remap (OSPM)
+# START HERE — Portfolio Stock Level Dashboard (PSLD)
 
-> Entry point for a new developer or LLM. Read this first; it tells you what the
-> project is, where everything lives, and the order to read things in.
-> **Single source of truth for architecture/deployment is [README.md](README.md)** —
-> this file does not repeat it, it points to it.
-
----
-
-## Project Overview
-
-**What it does.** A real-time inventory dashboard + automated remap engine for a
-multi-marketplace Amazon/eBay seller (UK / US / Germany). It classifies every SKU
-by stock health (CRITICAL / LOW / HEALTHY / OVERSTOCKED / NO DATA) from a sales-velocity
-waterfall, and — when a SKU is out of stock — suggests the best in-stock sibling
-product from the same product family so the holder can keep selling.
-
-**Why it exists.** Holders were manually checking stock and guessing replacement
-products. The system automates both: surfacing what is running out, and proposing a
-correct, same-owner, same-product-type replacement.
-
-**Main business objective.** Prevent lost sales from out-of-stock listings by giving
-each portfolio holder an accurate, deterministic remap suggestion per marketplace.
+> Entry point for the next developer. Read this first; it says what the project is,
+> where everything lives, and the order to read things in.
+> **Single source of truth for architecture is [README.md](README.md)** — this file
+> orients you and points at the details.
 
 ---
 
-## Recommended Reading Order
+## Project overview
 
-1. **[README.md](README.md)** — architecture, components, DB schema, sync, deployment, API.
-2. **START-HERE.md** (this file) — orientation, reading order, concepts.
-3. **[BUSINESS_RULES.md](BUSINESS_RULES.md)** — the single authoritative rule/threshold table.
-4. **[HANDOVER.md](HANDOVER.md)** — current status, known gaps, risks, reviewer ownership.
-5. **`docs/evidence/D01–D09`** — day-wise decision records (the "why" behind each change).
-6. **[skills.md](skills.md)** — evidence-traced skills portfolio (optional context).
+**What it does.** A per-Portfolio-Holder stock dashboard for a multi-marketplace Amazon
+seller (UK / US / Germany). It classifies every SKU by stock health
+(CRITICAL / LOW / HEALTHY / OVERSTOCKED / NO DATA) from a sales-velocity waterfall, and —
+in **Dashboard V2** — when a SKU is out of stock it suggests the best in-stock alternative
+from the same product family (**Remap**) so the holder can keep selling.
+
+**Why it exists.** Holders were manually checking stock and guessing replacement products.
+The system automates both: surfacing what is running out (per holder, worst-first), and
+proposing a correct, same-owner, same-product-type replacement.
+
+**How it is delivered today.** A Python refresher pulls fresh data from the company
+PostgreSQL database and writes it into a **standalone HTML file** (one common dashboard +
+one per holder). Dashboard V1 then uploads every file into `tech_team_outputs.ph_task`
+every hour. There is **no web server, no MySQL, no local database** — that was the
+original OSPM design (see [README § Legacy](README.md#legacy--original-implementation)).
 
 ---
 
-## Repository Structure Overview
+## Recommended reading order
+
+1. **[README.md](README.md)** — what runs today, features, DB, structure, how to run.
+2. **START-HERE.md** (this file) — orientation and key concepts.
+3. **[BUSINESS_RULES.md](BUSINESS_RULES.md)** — the authoritative thresholds/rules table.
+4. **[dashboard-v1/README.md](dashboard-v1/README.md)** — the live pipeline in detail.
+5. **[dashboard-v2/README.md](dashboard-v2/README.md)** — the Remap + Product Detail build.
+6. **[DEPLOYMENT.md](DEPLOYMENT.md)** — how it is scheduled and operated (cron).
+7. **[HANDOVER.md](HANDOVER.md)** — current status, known gaps, next steps.
+8. **`docs/evidence/` D01–D11** and **`daily_works_logs/`** — archival decision trail.
+
+---
+
+## Repository structure (orientation)
 
 ```text
-/opt/openclaw/stock_level/
-├── scripts/
-│   ├── dashboard_server.py     Flask app: stock dashboard UI + /api/* + proxy routes
-│   ├── remap_server.py         Remap engine: REMAP_QUERY, remap API, product-detail API, remap page
-│   ├── product_detail_card.py  Standalone landscape product-comparison page
-│   └── db_sync.py              MySQL → PostgreSQL ETL, runs every 20 min via OpenClaw cron
-├── config/                     stock_dashboard.yaml (secrets, gitignored) + .example template
-├── logs/                       db_sync.log, stock_dashboard.log (gitignored)
-├── README.md                   Architecture + deployment — SINGLE SOURCE OF TRUTH
-├── skills.md                   Skills portfolio
-├── START-HERE.md               This file
-├── BUSINESS_RULES.md           Authoritative business rules
-├── HANDOVER.md                 Handover + gaps + ownership
-└── docs/evidence/              Day-wise deliverable records D01–D09
+dashboard-v1/     ★ LIVE  — refresh + per-holder generation + hourly upload to ph_task
+dashboard-v2/       stock + Remap + Product Detail (manual refresh; not on cron)
+scripts/            ORIGINAL Flask reference implementation (business-logic source of truth)
+docs/evidence/      dated OSPM deliverable records D01–D11 (archival)
+daily_works_logs/   dated PSLD daily records (archival)
+config/ data/ deploy/   LEGACY OSPM assets (not used by the live pipeline)
+README / START-HERE / BUSINESS_RULES / ARCHITECTURE / DEPLOYMENT / HANDOVER / CHANGELOG
 ```
 
-(`scripts/*_check*.py` are dated developer backups, gitignored — ignore them.
-`scripts/stock_dashboard_writer.py` is the optional PostgreSQL→Google Sheets export.)
+See [README § 4](README.md#4-repository-structure) for the full annotated tree.
 
 ---
 
-## Component Responsibilities
+## Component responsibilities
 
-- **Dashboard (`dashboard_server.py`, `/`)** — serves the stock table and summary counts
-  from PostgreSQL `dashboard_cache`. Owns the PG connection pool, gzip responses, status
-  classification (`compute_status`), and proxy routes to remap/detail. All web reads are
-  PostgreSQL-only.
-- **Remap engine (`remap_server.py`, `/remap`, `/api/remap-suggestions`)** — runs the
-  multi-CTE `REMAP_QUERY` to find OOS SKUs and their best same-holder sibling, returns the
-  remap page + product-detail API.
-- **Product detail (`product_detail_card.py`, `/product-detail-card`)** — full landscape
-  comparison of OOS SKU vs suggested replacement (images, bullets, stock-by-location, price).
-- **Sync (`db_sync.py`)** — the only component allowed to read MySQL. Populates ~10
-  PostgreSQL tables every 20 min; sequenced so the dashboard is fresh at ~66s.
-
----
-
-## Key Business Concepts
-
-- **OOS product** — a SKU that is CRITICAL (days remaining ≤ 7, incl. zero stock with sales)
-  or NO DATA with stock ≤ 5. These are the products needing a remap.
-- **Remap suggestion** — the best in-stock alternative SKU proposed for an OOS product,
-  chosen by parts-count priority and constrained to the same holder.
-- **Holder ownership** — every managed SKU belongs to one portfolio holder (`ph_mapping`).
-  A holder may only be sent replacements from their own portfolio.
-- **Parent SKU family** — Amazon `parent_sku` groups colour/size variants of one product.
-  Siblings are other SKUs under the same `parent_sku`.
-- **Product variants / parts count** — a SKU's structure is read from its `+` segments:
-  parts=1 base product, parts=2 base+accessory, parts=3 base+accessory+bulb. Remap matches
-  like-for-like parts count first.
-
-See [BUSINESS_RULES.md](BUSINESS_RULES.md) for the exact thresholds and priorities.
+- **`dashboard-v1/refresh_stock_dashboard.py`** — connects to PostgreSQL, runs
+  `sql/dashboard_queries.sql`, reproduces the status/velocity/title logic in Python,
+  writes the common `stock_dashboard.html` and one dashboard per holder, then calls the
+  uploader. This is the live entry point.
+- **`dashboard-v1/upload_stock_dashboards.py`** — UPSERTs each dashboard into
+  `tech_team_outputs.ph_task` (common → `Bietrick`; holders → exact raw DB `user_name`).
+- **`dashboard-v1/run_hourly.sh`** — cron wrapper: single-run lock, full logging,
+  self-locating path (safe to move the project).
+- **`dashboard-v2/refresh_stock_dashboard.py`** — same as V1 plus the `remap` and
+  `productDetail` datasets; generates common + per-holder V2 files. Manual only.
+- **`scripts/*`** — the original Flask app; not deployed, kept as the rules reference.
 
 ---
 
-## Evidence Location
+## Key concepts
 
-Day-wise deliverable records (the decision/reasoning trail) live in **`docs/evidence/`**:
+- **Portfolio Holder** — the owner of a SKU, taken from `order_transaction.user_name`
+  (== `analytics.ph_segment.user_name`). Each holder sees only their own SKUs.
+- **Status waterfall** — velocity from 7/14/30-day sales (a window needs ≥7 units);
+  days-remaining = stock / velocity → CRITICAL/LOW/HEALTHY/OVERSTOCKED/NO DATA.
+- **OOS product (Remap, V2)** — a SKU with stock ≤ 5. Its alternative must have stock > 10,
+  in the same location, belonging to the same holder.
+- **Remap ladder** — `COALESCE(P0,P1,P2,P3)`. **P0** is the primary colour-code SKU matcher
+  (works without `parent_sku`); P1/P2/P3 are `parent_sku` parts-count tiers.
+- **Title chain** — location-aware: UK→uk,us,de,global; US→us,uk,de,global;
+  Germany→de,uk,us,global.
 
-```
-docs/evidence/2026-05-27__sarujanan__ospm__REQ-01-D01.md   ... through ...
-docs/evidence/2026-06-08__sarujanan__ospm__REQ-01-D09.md
-```
-
-Each record follows a fixed structure: System State → What Changed → DB Findings →
-Gaps → Validation Rules → Failure Modes → Decisions → Company Knowledge → LLM Check.
-(See [HANDOVER.md](HANDOVER.md) → Evidence Inventory for the full list. If `docs/evidence/`
-is not yet populated in your checkout, committing these records is the top open task.)
-
----
-
-## Important Files to Understand First
-
-1. `scripts/db_sync.py` — `compute`/sync functions; understand the data before the UI.
-2. `scripts/dashboard_server.py` — `compute_status()` (the status waterfall) and the pool.
-3. `scripts/remap_server.py` — `REMAP_QUERY` (the CTE pipeline) and `remap_suggestions()`.
-4. `BUSINESS_RULES.md` — so you don't accidentally change a threshold in one place only.
+See [BUSINESS_RULES.md](BUSINESS_RULES.md) for exact values and code locations.
 
 ---
 
-## New Developer Checklist
+## Important files to understand first
 
-- [ ] Read README.md (architecture, DB schema, sync table, API endpoints).
-- [ ] Read BUSINESS_RULES.md; locate each threshold in the source.
-- [ ] Read HANDOVER.md (status, gaps, risks, who reviews what).
-- [ ] Skim `docs/evidence/` D01–D09 in date order for the "why".
-- [ ] Run a manual sync and confirm `dashboard_cache` populates (README → First Run).
-- [ ] Load `/`, `/remap`, and a `/product-detail-card` page locally.
-- [ ] Trace one OOS SKU end-to-end: MySQL → db_sync → dashboard_cache → remap suggestion.
-- [ ] Note the threshold-duplication governance rule before editing any threshold.
+1. `dashboard-v1/sql/dashboard_queries.sql` — the data pipeline (`base_product_dataset`).
+2. `dashboard-v1/refresh_stock_dashboard.py` — `compute_avg` / `compute_status` /
+   `get_title` / `generate_holder_dashboards` (the live logic).
+3. `dashboard-v1/upload_stock_dashboards.py` — the `ph_task` UPSERT and `assigned_user` rule.
+4. `dashboard-v2/sql/dashboard_queries.sql` — the added `remap_dataset` (P0…P3 ladder).
+5. `BUSINESS_RULES.md` — so you don't change a threshold in one place only.
+
+---
+
+## New developer checklist
+
+- [ ] Read README.md (what runs today, DB, structure, how to run).
+- [ ] Read BUSINESS_RULES.md; find each threshold in the live SQL/Python.
+- [ ] Run `cd dashboard-v1 && DASHBOARD_UPLOAD=0 python3 refresh_stock_dashboard.py` and
+      open the generated `stock_dashboard.html` in a browser.
+- [ ] Open one file in `dashboard-v1/portfolio_holders/` and confirm it shows one holder.
+- [ ] Read DEPLOYMENT.md; confirm the hourly crontab line and the logs.
+- [ ] Trace one CRITICAL SKU: `dashboard_queries.sql` → Python status → the HTML row.
+- [ ] Skim `docs/evidence/` D01–D11 for the "why" behind the business rules.

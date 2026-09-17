@@ -1,86 +1,109 @@
-# DEPLOYMENT — LEDs One Stock & Remap (OSPM)
+# DEPLOYMENT — Portfolio Stock Level Dashboard (PSLD)
 
-> Operational deployment guide. README §Installation / §Manual Operations /
-> §OpenClaw Cron remain the canonical reference; this file collects the deploy
-> procedure, the systemd unit, and a validation checklist in one place.
-
-> **Path note.** This Git repository is the *submission copy*. The **live system
-> runs from `/opt/openclaw/stock_level/`** — every script, the systemd unit, and
-> `deploy/run_dashboard.sh` hardcode that path. When deploying, copy `scripts/`,
-> `config/`, and `deploy/` into `/opt/openclaw/stock_level/` (do not run from the
-> repo checkout).
+> How the live pipeline is scheduled and operated. There is **no web server, no systemd
+> unit, no MySQL, and no Cloudflare tunnel** — the current system is a Python refresher
+> run hourly by cron. (The old Flask deployment is described in
+> [README § Legacy](README.md#legacy--original-implementation).)
 
 ---
 
-## 1. Environment setup
+## 1. Environment
 
 ```
-Python 3.8+        (deployed venv: /opt/openclaw/venv)
-PostgreSQL 13+     (local, database: stock_level)
-MySQL access       (remote source 149.28.134.54:3307, read-only)
-OpenClaw           (cron scheduling)
-Cloudflare tunnel  (public delivery)
+Python 3.8+
+psycopg2 (pip install psycopg2-binary)   ← the only dependency
+Network access to PostgreSQL 149.28.134.54:5435
+cron (for the hourly V1 run)
 ```
+
+Credentials come from environment variables with built-in defaults (see
+[dashboard-v1/README.md § 1](dashboard-v1/README.md)). To override without editing code,
+put them in `dashboard-v1/.env` (`chmod 600`) — `run_hourly.sh` sources it if present:
 
 ```bash
-/opt/openclaw/venv/bin/pip install -r requirements.txt
+export DB_HOST=149.28.134.54
+export DB_PORT=5435
+export DB_NAME=order_management_copy
+export DB_USER=temp_user
+export DB_PASSWORD=12we34rt
 ```
 
-## 2. Configuration
+---
+
+## 2. Dashboard V1 — the scheduled job
+
+`dashboard-v1/run_hourly.sh` is the cron wrapper. It:
+- resolves its own directory (no hardcoded path — safe to move the project),
+- takes a single-run `flock` lock (prevents overlapping runs),
+- runs `refresh_stock_dashboard.py` (refresh → generate common + per-holder → upload),
+- appends a full record (start/end/duration + generated/uploaded/inserted/updated/failed +
+  status) to `logs/dashboard_refresh.log`,
+- returns the script's exit code.
+
+Install the crontab line (`crontab -e`) — top of every hour:
+
+```cron
+# Portfolio Stock Level Dashboard (PSLD) — hourly refresh + upload
+0 * * * * /home/led-247/PH_Out-of-Stock-Product-Mapping/dashboard-v1/run_hourly.sh \
+  >> /home/led-247/PH_Out-of-Stock-Product-Mapping/dashboard-v1/logs/cron.log 2>&1
+```
+
+A run takes ~40–60 s and refreshes the common dashboard + ~30 per-holder dashboards and
+UPSERTs them all into `tech_team_outputs.ph_task`.
+
+---
+
+## 3. Dashboard V2 — manual only
+
+Dashboard V2 is **not** scheduled and does **not** upload to `ph_task` (deferred by
+design). Refresh it by hand when needed:
 
 ```bash
-cp config/stock_dashboard.example.yaml /opt/openclaw/stock_level/config/stock_dashboard.yaml
-# edit: postgres + mysql credentials, threshold overrides
+cd dashboard-v2 && python3 refresh_stock_dashboard.py
 ```
 
-`config/stock_dashboard.yaml` and `config/google_service_account.json` are secrets —
-**gitignored, never commit**. See README §Config File for the full key list.
+This rewrites `dashboard-v2/stock_dashboard.html` and the per-holder V2 files. To put V2
+on a schedule later, give it its own `run_hourly.sh` + `logs/` and a separate crontab
+line, and use a distinct `task_id` (`…Dashboard-V2`) so it never overwrites V1's
+`ph_task` rows.
 
-## 3. Required services
+---
 
-| Service | Role |
-|---|---|
-| PostgreSQL `stock_level` | serving store (all web reads) |
-| `stock-dashboard-web.service` (systemd) | Flask app on port 8080 — unit in [`deploy/stock-dashboard-web.service`](deploy/stock-dashboard-web.service) |
-| OpenClaw cron `dc75e7ef…` | runs `db_sync.py` every 20 min, Slack `C0AV1DS5TR8` |
-| Cloudflare tunnel | public HTTPS → localhost:8080 |
-
-Install the unit:
-```bash
-sudo cp deploy/stock-dashboard-web.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now stock-dashboard-web
-```
-
-## 4. Deployment procedure
+## 4. Deployment procedure (update the live scripts)
 
 ```bash
-# 1 — copy updated files to the live path
-cp scripts/*.py /opt/openclaw/stock_level/scripts/
+# 1 — pull/copy the updated code into place (the repo IS the live location)
+cd /home/led-247/PH_Out-of-Stock-Product-Mapping
 
-# 2 — SCHEMA CHANGES ONLY: drop affected tables before re-sync
-#     (adding columns requires DROP + full re-sync or INSERTs fail — D03/D06)
-PGPASSWORD='***' psql -U digit_web -d stock_level -h localhost \
-  -c "DROP TABLE IF EXISTS ebay_products; DROP TABLE IF EXISTS dashboard_cache;"
+# 2 — smoke-test V1 without uploading
+cd dashboard-v1 && DASHBOARD_UPLOAD=0 python3 refresh_stock_dashboard.py
+#     open stock_dashboard.html in a browser and confirm it renders
 
-# 3 — run a full sync (creates tables + populates)
-time /opt/openclaw/venv/bin/python3 /opt/openclaw/stock_level/scripts/db_sync.py
-
-# 4 — restart the web service
-sudo systemctl restart stock-dashboard-web
+# 3 — full run (refresh + upload), exactly as cron does
+env -i /bin/bash /home/led-247/PH_Out-of-Stock-Product-Mapping/dashboard-v1/run_hourly.sh
 ```
 
-## 5. Validation checklist (post-deploy)
+---
 
-- [ ] `systemctl status stock-dashboard-web` → active (running).
-- [ ] `dashboard_cache` populated:
-      `SELECT location, COUNT(*) FROM dashboard_cache GROUP BY location;` (≈5,732 SKUs × 4 loc).
-- [ ] `curl -s http://localhost:8080/api/all-summary?marketplace=UK` returns counts + real `synced_at`.
-- [ ] `/`, `/remap`, and a `/product-detail-card?sku=…` page load through the tunnel in ~1–2 s.
-- [ ] Sync log clean: `tail -f /opt/openclaw/stock_level/logs/db_sync.log` (total ~210–280s; investigate if >300s — MySQL load, D08).
-- [ ] Trace one OOS SKU end-to-end: MySQL → db_sync → `dashboard_cache` → remap suggestion (same-holder, matching parts).
+## 5. Validation checklist (post-run)
 
-## 6. Rollback
-Re-`cp` the previous `scripts/*.py` and `systemctl restart`. Data is regenerated each
-sync, so no data migration is needed; for schema rollback, `DROP` the changed tables and
-re-run `db_sync.py`.
+- [ ] Exit code `0`; `logs/dashboard_refresh.log` ends `FINAL STATUS : SUCCESS`.
+- [ ] Log shows `Upload summary: … failed=0` and `generated=uploaded` (~31 files).
+- [ ] `dashboard-v1/stock_dashboard.html` mtime is current; it opens and renders.
+- [ ] `dashboard-v1/portfolio_holders/` has one file per holder + a fresh `manifest.json`.
+- [ ] In `tech_team_outputs.ph_task`, PSLD V1 rows show a recent `updated_at`:
+      `SELECT assigned_user, task_id, updated_at FROM tech_team_outputs.ph_task
+       WHERE project_code='PSLD' ORDER BY updated_at DESC;`
+
+---
+
+## 6. Failure modes & recovery
+
+- **DB unreachable / query error** → the HTML is **not** overwritten, `[ERROR]` is logged,
+  exit is non-zero. The previous good dashboards stay live; the next hourly run recovers
+  automatically (each run is a full refresh, not incremental).
+- **Overlapping run** → `flock` skips the new run and logs `RUN SKIPPED`.
+- **Moved project folder** → `run_hourly.sh` self-locates, so the path move alone won't
+  break it; just make sure the crontab points at the new `run_hourly.sh` location.
+- **Rollback** → nothing to migrate; re-run the refresher to regenerate every artifact
+  from the database.

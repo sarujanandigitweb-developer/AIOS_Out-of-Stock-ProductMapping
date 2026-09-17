@@ -1,8 +1,15 @@
 # Skills Portfolio — LEDs One Operations Stock & Performance Monitor (OSPM)
 
+> **Scope note (read first).** This is a point-in-time skills assessment of the original
+> **OSPM phase** (the Flask app in `scripts/`), derived from deliverables D01–D09. It is
+> kept as archival history. The project has since moved to the standalone **PSLD** pipeline
+> (`dashboard-v1/` + `dashboard-v2/`) — for the current system see [README.md](README.md).
+> References below to Flask, MySQL, local PostgreSQL, Cloudflare, and
+> `/opt/openclaw/stock_level/` describe that original phase, not today's deployment.
+
 > Evidence-based skills assessment derived **exclusively** from project deliverables D01–D09
 > (27 May 2026 – 08 June 2026). Every skill below cites the document(s) that prove it.
-> Developer: G. Sarujanan · Requirement REQ-01 · Code: `/opt/openclaw/stock_level/`
+> Developer: G. Sarujanan · Requirement REQ-01 · Original code path: `/opt/openclaw/stock_level/`
 
 **Proficiency scale**
 - **Beginner** — basic implementation with guidance.

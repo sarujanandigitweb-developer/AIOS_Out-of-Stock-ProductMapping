@@ -10,7 +10,9 @@
 # =============================================================================
 set -u
 
-HERE="/home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1"
+# Resolve the directory this script lives in, so moving the project does not
+# break the scheduled run (no absolute path is baked in).
+HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$HERE/logs"
 LOG="$LOG_DIR/dashboard_refresh.log"
 LOCK="$LOG_DIR/.refresh.lock"

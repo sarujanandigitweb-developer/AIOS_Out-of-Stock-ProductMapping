@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-14T10:30:28Z",
+  "generated_at": "2026-09-17T04:30:30Z",
   "common_dashboard": "stock_dashboard.html",
   "holder_count": 30,
   "holders": [
@@ -8,17 +8,17 @@
       "assigned_user": "Abinayaa",
       "file_name": "abinayaa_stock_dashboard.html",
       "file_path": "portfolio_holders/abinayaa_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 319,
-      "critical": 0
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 315,
+      "critical": 2
     },
     {
       "portfolio_holder": "Akalika",
       "assigned_user": "Akalika",
       "file_name": "akalika_stock_dashboard.html",
       "file_path": "portfolio_holders/akalika_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 109,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 112,
       "critical": 0
     },
     {
@@ -26,8 +26,8 @@
       "assigned_user": "Akanila",
       "file_name": "akanila_stock_dashboard.html",
       "file_path": "portfolio_holders/akanila_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 237,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 240,
       "critical": 1
     },
     {
@@ -35,8 +35,8 @@
       "assigned_user": "Arudchelvi",
       "file_name": "arudchelvi_stock_dashboard.html",
       "file_path": "portfolio_holders/arudchelvi_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 232,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 238,
       "critical": 0
     },
     {
@@ -44,26 +44,26 @@
       "assigned_user": "Dilakshiga",
       "file_name": "dilakshiga_stock_dashboard.html",
       "file_path": "portfolio_holders/dilakshiga_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 53,
-      "critical": 0
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 57,
+      "critical": 1
     },
     {
       "portfolio_holder": "Dilani",
       "assigned_user": "Dilani",
       "file_name": "dilani_stock_dashboard.html",
       "file_path": "portfolio_holders/dilani_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 261,
-      "critical": 3
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 264,
+      "critical": 2
     },
     {
       "portfolio_holder": "Ilakkiya",
       "assigned_user": "Illakkiya",
       "file_name": "ilakkiya_stock_dashboard.html",
       "file_path": "portfolio_holders/ilakkiya_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 207,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 212,
       "critical": 0
     },
     {
@@ -71,8 +71,8 @@
       "assigned_user": "Jasmini",
       "file_name": "jasmini_stock_dashboard.html",
       "file_path": "portfolio_holders/jasmini_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 609,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 615,
       "critical": 0
     },
     {
@@ -80,8 +80,8 @@
       "assigned_user": "Jathisha",
       "file_name": "jathisha_stock_dashboard.html",
       "file_path": "portfolio_holders/jathisha_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 143,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 145,
       "critical": 0
     },
     {
@@ -89,26 +89,26 @@
       "assigned_user": "Jubista",
       "file_name": "jubista_stock_dashboard.html",
       "file_path": "portfolio_holders/jubista_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 202,
-      "critical": 1
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 203,
+      "critical": 2
     },
     {
       "portfolio_holder": "Mothajini",
       "assigned_user": "mothajini",
       "file_name": "mothajini_stock_dashboard.html",
       "file_path": "portfolio_holders/mothajini_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 204,
-      "critical": 0
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 205,
+      "critical": 1
     },
     {
       "portfolio_holder": "Nithushana",
       "assigned_user": "Nithushana",
       "file_name": "nithushana_stock_dashboard.html",
       "file_path": "portfolio_holders/nithushana_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 170,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 176,
       "critical": 0
     },
     {
@@ -116,35 +116,35 @@
       "assigned_user": "paulr",
       "file_name": "paulroshan_stock_dashboard.html",
       "file_path": "portfolio_holders/paulroshan_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
+      "generated_at": "2026-09-17T04:30:30Z",
       "total_skus": 387,
-      "critical": 4
+      "critical": 1
     },
     {
       "portfolio_holder": "Prasath",
       "assigned_user": "prasath",
       "file_name": "prasath_stock_dashboard.html",
       "file_path": "portfolio_holders/prasath_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
+      "generated_at": "2026-09-17T04:30:30Z",
       "total_skus": 415,
-      "critical": 0
+      "critical": 1
     },
     {
       "portfolio_holder": "Preethi",
       "assigned_user": "preethi",
       "file_name": "preethi_stock_dashboard.html",
       "file_path": "portfolio_holders/preethi_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
+      "generated_at": "2026-09-17T04:30:30Z",
       "total_skus": 297,
-      "critical": 0
+      "critical": 1
     },
     {
       "portfolio_holder": "Ramsika",
       "assigned_user": "Ramsika",
       "file_name": "ramsika_stock_dashboard.html",
       "file_path": "portfolio_holders/ramsika_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 51,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 48,
       "critical": 0
     },
     {
@@ -152,17 +152,17 @@
       "assigned_user": "Renuha",
       "file_name": "renuha_stock_dashboard.html",
       "file_path": "portfolio_holders/renuha_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 224,
-      "critical": 1
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 223,
+      "critical": 0
     },
     {
       "portfolio_holder": "Saranya Intern",
       "assigned_user": "Saranya",
       "file_name": "saranya_intern_stock_dashboard.html",
       "file_path": "portfolio_holders/saranya_intern_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 128,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 132,
       "critical": 0
     },
     {
@@ -170,8 +170,8 @@
       "assigned_user": "Sarbavi",
       "file_name": "sarbavi_stock_dashboard.html",
       "file_path": "portfolio_holders/sarbavi_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 70,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 68,
       "critical": 0
     },
     {
@@ -179,71 +179,71 @@
       "assigned_user": "Shanthini",
       "file_name": "shanthini_stock_dashboard.html",
       "file_path": "portfolio_holders/shanthini_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 138,
-      "critical": 3
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 149,
+      "critical": 0
     },
     {
       "portfolio_holder": "Shimee",
       "assigned_user": "shimee",
       "file_name": "shimee_stock_dashboard.html",
       "file_path": "portfolio_holders/shimee_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 785,
-      "critical": 1
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 791,
+      "critical": 3
     },
     {
       "portfolio_holder": "Thanusha",
       "assigned_user": "thanusha",
       "file_name": "thanusha_stock_dashboard.html",
       "file_path": "portfolio_holders/thanusha_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 45,
-      "critical": 0
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 46,
+      "critical": 1
     },
     {
       "portfolio_holder": "Tharshana",
       "assigned_user": "Tharshana",
       "file_name": "tharshana_stock_dashboard.html",
       "file_path": "portfolio_holders/tharshana_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 211,
-      "critical": 2
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 213,
+      "critical": 0
     },
     {
       "portfolio_holder": "Tharshika - Nelliady",
       "assigned_user": "Tharsiga(nelli)",
       "file_name": "tharshika_nelliady_stock_dashboard.html",
       "file_path": "portfolio_holders/tharshika_nelliady_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 301,
-      "critical": 2
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 307,
+      "critical": 0
     },
     {
       "portfolio_holder": "Tharsika",
       "assigned_user": "Tharsika(jaffna)",
       "file_name": "tharsika_stock_dashboard.html",
       "file_path": "portfolio_holders/tharsika_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 417,
-      "critical": 3
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 421,
+      "critical": 1
     },
     {
       "portfolio_holder": "Theepana",
       "assigned_user": "Theepana",
       "file_name": "theepana_stock_dashboard.html",
       "file_path": "portfolio_holders/theepana_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 277,
-      "critical": 1
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 283,
+      "critical": 5
     },
     {
       "portfolio_holder": "Thojika",
       "assigned_user": "Thojika",
       "file_name": "thojika_stock_dashboard.html",
       "file_path": "portfolio_holders/thojika_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 288,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 294,
       "critical": 2
     },
     {
@@ -251,26 +251,26 @@
       "assigned_user": "thuwaraga",
       "file_name": "thuwaraha_stock_dashboard.html",
       "file_path": "portfolio_holders/thuwaraha_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 542,
-      "critical": 0
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 547,
+      "critical": 5
     },
     {
       "portfolio_holder": "Utharsika",
       "assigned_user": "utharsika",
       "file_name": "utharsika_stock_dashboard.html",
       "file_path": "portfolio_holders/utharsika_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 707,
-      "critical": 10
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 722,
+      "critical": 4
     },
     {
       "portfolio_holder": "Vaishnavi",
       "assigned_user": "Vaishnavi",
       "file_name": "vaishnavi_stock_dashboard.html",
       "file_path": "portfolio_holders/vaishnavi_stock_dashboard.html",
-      "generated_at": "2026-07-14T10:30:28Z",
-      "total_skus": 55,
+      "generated_at": "2026-09-17T04:30:30Z",
+      "total_skus": 54,
       "critical": 0
     }
   ]

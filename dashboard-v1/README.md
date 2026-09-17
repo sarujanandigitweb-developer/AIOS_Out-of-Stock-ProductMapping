@@ -4,9 +4,13 @@ This folder contains a **standalone** dashboard and a script that refreshes its
 embedded data directly from the company PostgreSQL database.
 
 ```
-dashboard/
-├── stock_dashboard.html          # the standalone dashboard (open directly in a browser)
-├── refresh_stock_dashboard.py    # refreshes ONLY the embedded data block
+dashboard-v1/
+├── stock_dashboard.html          # the standalone common dashboard (open in a browser)
+├── refresh_stock_dashboard.py    # refresh data + generate per-holder files + upload
+├── upload_stock_dashboards.py    # UPSERT dashboards into tech_team_outputs.ph_task
+├── run_hourly.sh                 # cron wrapper (lock + logging; self-locating path)
+├── portfolio_holders/            # generated per-holder dashboards + manifest.json
+├── logs/                         # dashboard_refresh.log, cron.log
 └── sql/
     └── dashboard_queries.sql     # all SQL (same business logic as db_sync.py)
 ```
@@ -80,14 +84,18 @@ Expected output:
 
 ```
 [INFO] Connected to PostgreSQL (149.28.134.54:5435/order_management_copy as temp_user)
-[INFO] Loaded product table (7072 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
-[INFO] Loaded summary cards        (ALL: CRIT=35 LOW=15 HEALTHY=77 OVER=793 NODATA=6152 TOTAL=7072)
-[INFO] Loaded portfolio holders    (24 holders)
+[INFO] Loaded product table (~8200 SKUs from location_wise_inv_stock ∩ holder ∩ amazon listing)
+[INFO] Loaded summary cards        (ALL: CRIT=… LOW=… HEALTHY=… OVER=… NODATA=… TOTAL=~8200)
+[INFO] Loaded portfolio holders    (~30 holders)
 [INFO] Loaded marketplace summary  (UK/US/Germany/ALL status counts)
-[INFO] Generated embedded dashboard data (6811.3 KB)
-[INFO] Updated stock_dashboard.html
+[INFO] Generated embedded dashboard data (…KB)
+[INFO] Updated stock_dashboard.html (common — all portfolio holders)
+[INFO] Generated ~30 portfolio-holder dashboards -> portfolio_holders (manifest.json written)
+[INFO] Upload phase: uploaded=31 inserted=0 updated=31 failed=0 (of 31 generated)
 [INFO] Refresh completed successfully
 ```
+
+(SKU/holder counts vary with the live data.)
 
 Exit code `0` = success. Any non-zero exit code means the HTML was **not** changed.
 
@@ -100,14 +108,26 @@ the top of every hour:
 
 ```cron
 # Refresh + upload the Stock Dashboards every hour
-0 * * * * cd /home/led-247/Downloads/PH_Out-of-Stock-Product-Mapping/dashboard-v1 && \
-  . ./.env && /usr/bin/python3 refresh_stock_dashboard.py >> refresh.log 2>&1
+0 * * * * /home/led-247/PH_Out-of-Stock-Product-Mapping/dashboard-v1/run_hourly.sh \
+  >> /home/led-247/PH_Out-of-Stock-Product-Mapping/dashboard-v1/logs/cron.log 2>&1
 ```
 
 Notes:
-- `. ./.env` loads the credentials; drop it if you set them another way.
-- All `[INFO]`/`[ERROR]` lines are appended to `refresh.log`.
-- Use an absolute path to `python3` (find it with `which python3`).
+- `run_hourly.sh` sources `dashboard-v1/.env` if it exists; otherwise the built-in
+  credential defaults are used.
+- It self-locates its own directory (no hardcoded path — safe to move the project) and
+  takes a `flock` single-run lock so runs never overlap.
+- Per-run records go to `logs/dashboard_refresh.log`; the crontab redirect above also
+  appends stdout/stderr to `logs/cron.log`.
+
+## 5. Per-Portfolio-Holder dashboards
+
+Each run also writes one standalone dashboard per holder into `portfolio_holders/`
+(`<name>_stock_dashboard.html`), containing only that holder's SKUs (identical
+HTML/CSS/JS; only the embedded data differs). New holders are picked up automatically and
+files for holders who no longer appear are removed. A `manifest.json` records, per file,
+the display name, the **exact raw** `assigned_user`, and the SKU/critical counts — it is
+the source of truth for the upload step.
 
 ## 6. Automatic upload into `tech_team_outputs.ph_task`
 

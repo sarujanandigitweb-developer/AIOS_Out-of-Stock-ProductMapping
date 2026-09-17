@@ -1,87 +1,109 @@
-# ARCHITECTURE — LEDs One Stock & Remap (OSPM)
+# ARCHITECTURE — Portfolio Stock Level Dashboard (PSLD)
 
-> Component interactions and data relationships. The canonical schema, sync table,
-> and API list live in **[README.md](README.md)** — this file does not repeat them;
-> it shows how the pieces fit together. Evidence: [`docs/evidence/`](docs/evidence/).
+> How the pieces fit together. The canonical DB, thresholds, and structure live in
+> **[README.md](README.md)** and **[BUSINESS_RULES.md](BUSINESS_RULES.md)** — this file
+> shows the data flow and the invariants.
 
 ---
 
-## Component interaction
+## Component interaction (current)
 
 ```
-                    ┌─────────────────────────────────────────┐
-   remote MySQL     │  centralizer / listing_management /      │
-   149.28.134.54    │  order_management   (READ-ONLY source)   │
-        :3307       └───────────────────┬─────────────────────┘
-                                        │  reads MySQL — ONLY component allowed to
-                                        ▼
-                            ┌───────────────────────┐
-                            │  db_sync.py  (ETL)     │  every 20 min · OpenClaw cron
-                            │  ~10 tables, sequenced │
-                            └───────────┬───────────┘
-                                        │  writes
-                                        ▼
-                    ┌───────────────────────────────────────────┐
-   local PostgreSQL │  stock_level  (serving store)             │
-                    │  dashboard_cache · ebay_products · …       │
-                    └───────┬───────────────┬───────────────────┘
-                            │ reads (PG-only)│
-              ┌─────────────┘                └──────────────┐
-              ▼                                              ▼
-   ┌────────────────────┐  imports        ┌──────────────────────────┐
-   │ dashboard_server.py│◄────────────────│ remap_server.py          │
-   │  /  + /api/*       │  on demand      │ /remap + remap/detail API│
-   │  proxy routes      │────────────────►│ REMAP_QUERY (multi-CTE)  │
-   └─────────┬──────────┘                 └────────────┬─────────────┘
-             │ proxy                                    │ imports
-             ▼                                          ▼
-        ┌─────────────────────────────────────────────────────┐
-        │ product_detail_card.py   /product-detail-card        │
-        └─────────────────────────────────────────────────────┘
-                            │
-                  Cloudflare tunnel → browser (vanilla JS + sessionStorage)
+        ┌──────────────────────────────────────────────────────────┐
+        │  Company PostgreSQL  (READ)                               │
+        │  order_management_copy @ 149.28.134.54:5435 (temp_user)   │
+        │  location_wise_inv_stock · order_transaction ·           │
+        │  listing_data · variation_product                        │
+        └───────────────────────────┬──────────────────────────────┘
+                                     │ direct psycopg2 (no MCP, no MySQL, no Flask)
+                                     ▼
+                   ┌─────────────────────────────────────────┐
+                   │  refresh_stock_dashboard.py             │
+                   │  run sql/dashboard_queries.sql →        │
+                   │  reproduce db_sync/dashboard_server     │
+                   │  logic in Python (status, velocity,     │
+                   │  title chain, holder grouping)          │
+                   └───────────────┬─────────────────────────┘
+                                   │ writes ONLY the block between
+                                   │ <!-- DASHBOARD_DATA_START/END -->
+              ┌────────────────────┼─────────────────────────┐
+              ▼                    ▼                          ▼
+   stock_dashboard.html   portfolio_holders/<name>_…html    manifest.json
+   (common, all holders)  (one per holder, filtered data)   (holder → assigned_user)
+              │                    │
+              └─────────┬──────────┘   (V1 only)
+                        ▼
+        ┌───────────────────────────────────────────┐
+        │  upload_stock_dashboards.py               │  hourly, via run_hourly.sh (cron)
+        │  idempotent UPSERT of html_content        │
+        └───────────────┬───────────────────────────┘
+                        ▼
+        tech_team_outputs.ph_task   (one row per assigned_user)
+                        │
+                        ▼   the browser opens the standalone HTML and reads
+              EMBEDDED_DASHBOARD_DATA via a built-in fetch() shim (no DB, no server)
 ```
 
-`stock_dashboard_writer.py` is an optional side-path: PostgreSQL → Google Sheets export
-(invoked by `deploy/run_dashboard.sh`).
+**Dashboard V2** inserts two extra datasets into the same embedded block — `remap`
+(per UK/US/Germany OOS → suggested alternative) and `productDetail` (per-SKU card) — and
+generates its own common + per-holder V2 files. V2 is **manual** and does **not** upload
+to `ph_task`.
+
+---
 
 ## Architectural invariants
 
-- **One reader of MySQL.** Only `db_sync.py` touches MySQL. Every web read is
-  PostgreSQL-only (D03 DECISION-01).
-- **Dashboard is the source of truth for status.** `remap_server.py` consumes
-  `dashboard_status` / `days_remaining`; it never re-derives classification (D04).
-- **`effective_sku` everywhere.** `mapped_sku` if present, else `sku` — applied across
-  sync functions (D07/D08). All joins key on it.
-- **Counts come from the master table.** `ebay_products` is never filtered by site;
-  `ebay_product_titles` is a display-only `LEFT JOIN` (D05).
+- **One database, read-only, direct.** The refresher is the only component that connects
+  to PostgreSQL; it uses direct `psycopg2` with no MCP and no MySQL. The browser never
+  connects to anything.
+- **Edit only the data block.** The refresher replaces just the content between the
+  `DASHBOARD_DATA_START/END` markers. All HTML/CSS/JS is left byte-for-byte untouched.
+- **Fail safe.** On any DB/query/build error the HTML is **not** overwritten, an
+  `[ERROR]` is logged, and the process exits non-zero (the previous good file stands).
+  Writes are atomic (temp file + `os.replace`).
+- **`assigned_user` is the raw DB name.** For the `ph_task` upload, a holder's
+  `assigned_user` is the exact `order_transaction.user_name`, never a normalized name.
+- **Business logic mirrors `scripts/`.** `sql/dashboard_queries.sql` + the Python
+  transforms reproduce `db_sync.py` / `dashboard_server.py` / `remap_server.py` exactly;
+  the values are not re-thresholded.
 
-## Dashboard architecture
-Reads pre-computed `dashboard_cache` (status + `sort_order`). Owns the PG connection
-pool, gzip responses, `compute_status()` velocity waterfall, and proxy routes. See
-README §Status Classification Logic and §Database Architecture.
+---
 
-## Remap architecture
-`REMAP_QUERY` is a multi-CTE pipeline: `loc_stock → av_deduped → oos → siblings → P1/P2/P3 → COALESCE`.
-Same-holder JOIN is a hard constraint; parts-count priority orders sibling selection.
-See README §Remap Sibling Matching and BUSINESS_RULES §Remap.
+## Data flow detail
 
-## Sync architecture
-10 sequential steps; `dashboard_cache` lands at ~66s so the dashboard/remap pages are
-fresh before the slower product-detail syncs (bullets, sub-images) finish. Full table
-in README §Sync Architecture.
+- **Stock** ← `location_wise_inv_stock` (UK / US / Germany; ALL = total).
+- **Sales velocity** ← `order_transaction` (last 30 days) → 7/14/30-day waterfall.
+- **Product name / platform / images / titles** ← `listing_data` where the listing is an
+  active **Amazon** listing; titles resolved by the location-aware chain.
+- **Portfolio holder** ← `order_transaction.user_name` (null/empty excluded → no
+  "Unassigned" holder).
+- **Inclusion** = `stock ∩ holder ∩ amazon-listing` (one row per effective SKU).
 
-## Database relationships (join keys)
+## Remap architecture (V2)
+
+`remap_dataset` runs **per location** (UK/US/Germany; ALL is not a remap location). For
+each OOS SKU (stock ≤ 5) it finds an in-stock (> 10), same-holder alternative and picks
+one via `COALESCE(P0, P1, P2, P3)`:
+
+- **P0** — colour-code SKU-string matcher (strip the colour suffix per `+`-segment, match
+  same base signature + same parts count + same holder). **Primary path; needs no
+  `parent_sku`.**
+- **P1/P2/P3** — `parent_sku` parts-count tiers (same base+parts / same parts / any
+  sibling). Kept for completeness; P0 carries the suggestions in practice.
+
+`remap_status` is `REMAP_AVAILABLE` when a suggestion exists, else `NO_ALTERNATIVE`.
+`productDetail` provides the image/title/description/bullets/price/stock card for every
+SKU shown in the remap tables (reproduces `scripts/product_detail_card.py`).
+
+---
+
+## Join keys
 
 ```
-ebay_products.mapped_sku (effective_sku)
-   ├── ph_mapping.mapped_sku            → holder_name
-   ├── location_wise_inv_stock.sku      → stock per location
-   ├── dashboard_cache.sku              → status / days / sort_order
-   ├── amazon_variants.mapped_sku       → parent_sku (family) for remap siblings
-   ├── ebay_product_titles.mapped_sku   → per-site (UK/US/Germany) titles
-   ├── product_bullet_points.mapped_sku → detail page
-   └── product_sub_images.mapped_sku    → detail page
-ebay_products.id = bullet_points.product_id = sub_images.product_id   (MySQL link, D03)
-order_item_info.oii_item_sku → velocity windows (7/14/30 day)
+sku (effective SKU)
+ ├── location_wise_inv_stock          → stock per location (UK/US/Germany)
+ ├── order_transaction.user_name      → portfolio holder + 7/14/30-day sales velocity
+ ├── listing_data (amazon)            → product name, platform, images, per-site titles
+ └── listing_data.parent_sku /
+     variation_product                → sibling family for the Remap P1/P2/P3 tiers
 ```

@@ -1,9 +1,44 @@
-# CHANGELOG — LEDs One Stock & Remap (OSPM)
+# CHANGELOG — Portfolio Stock Level Dashboard (PSLD)
 
-> Milestone log for requirement **REQ-01**, deliverables **D01–D09**
-> (27 May 2026 – 08 June 2026). Each entry corresponds to a day-wise evidence
-> record in [`docs/evidence/`](docs/evidence/). Format loosely follows
-> [Keep a Changelog](https://keepachangelog.com/). Dates are absolute.
+> Milestone log. **PSLD phase** (standalone HTML pipeline, Jul 2026 →) is at the top;
+> the original **OSPM phase** (Flask app, deliverables D01–D11, 27 May – 10 Jun 2026)
+> follows. OSPM entries correspond to the day-wise records in
+> [`docs/evidence/`](docs/evidence/); PSLD entries to [`daily_works_logs/`](daily_works_logs/).
+> Format loosely follows [Keep a Changelog](https://keepachangelog.com/). Dates are absolute.
+
+---
+
+## PSLD phase — standalone HTML pipeline + Remap (Jul 2026 →)
+
+### Dashboard V2 — Remap integration
+- **Added** `dashboard-v2/` — the V1 stock dashboard **plus** a `remap` dataset
+  (per UK/US/Germany out-of-stock → suggested in-stock alternative) and a `productDetail`
+  dataset (per-SKU image/title/description/bullets/price card, reproducing
+  `scripts/product_detail_card.py`).
+- **Added** the `COALESCE(P0,P1,P2,P3)` remap ladder in `sql/dashboard_queries.sql`
+  (`remap_dataset`), with **P0** = colour-code SKU matcher as the primary path (works
+  without `parent_sku`); added `t_av_build` variant temp-table for performance.
+- **Added** per-holder Dashboard V2 generation (Remap sidebar drops "All Holders" for
+  individual files). V2 is **manual**; it does **not** upload to `ph_task`.
+
+### Dashboard V1 — standalone stock dashboard (LIVE)
+- **Added** `dashboard-v1/refresh_stock_dashboard.py` — reads the company PostgreSQL
+  `order_management_copy` directly (psycopg2, no MySQL/Flask/MCP) and rewrites only the
+  `DASHBOARD_DATA_START/END` block inside `stock_dashboard.html`. Reproduces the
+  `db_sync.py` + `dashboard_server.py` business logic exactly.
+- **Added** automatic per-Portfolio-Holder dashboard generation (one file per holder;
+  new holders auto-added, leavers auto-removed) + `manifest.json`.
+- **Added** `upload_stock_dashboards.py` — idempotent UPSERT of every dashboard into
+  `tech_team_outputs.ph_task` (common → `Bietrick`; holders → **exact raw**
+  `order_transaction.user_name`; `task_id = PSLD_<user>_stock_Dashboard-V1`).
+- **Added** `run_hourly.sh` (self-locating path, `flock` single-run lock, full logging)
+  and the hourly crontab entry.
+- **Fixed** `run_hourly.sh` hardcoded old `Downloads/…` path after the project moved →
+  now resolves its own directory.
+
+---
+
+## OSPM phase — Flask app (REQ-01, D01–D11)
 
 ---
 
@@ -106,4 +141,4 @@
 
 ---
 
-_Maintainer: G. Sarujanan — LEDs One Operations. Project code: `ospm`._
+_Maintainer: G. Sarujanan — LEDs One Operations. Current project code: `PSLD` (formerly `ospm`)._

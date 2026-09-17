@@ -1,174 +1,147 @@
-# BUSINESS RULES — LEDs One Stock & Remap (OSPM)
+# BUSINESS RULES — Portfolio Stock Level Dashboard (PSLD)
 
 > **Single authoritative source for every business threshold and rule.**
-> Created to prevent threshold drift: several values are currently duplicated across
-> Python, SQL, and YAML. Before changing any value, read the **Governance Rule** at the
-> bottom and update **every** listed location.
->
-> Every rule below is extracted from the implementation and the D01–D09 evidence records —
-> nothing here is invented. Code locations are cited so the value can be verified.
+> The values are unchanged from the original OSPM system — the live standalone pipeline
+> reproduces them exactly. Each rule cites **both** its live location (in `dashboard-v1/`
+> / `dashboard-v2/`) **and** the original reference in `scripts/`. Before changing any
+> value, read the **Governance Rule** at the bottom and update **every** listed location.
 
 ---
 
 ## Dashboard Status Rules
 
-Computed in `dashboard_server.py` → `compute_status()` (constants at lines 101–103,
-logic ~line 122). Values come from `config/stock_dashboard.yaml` with code defaults.
+Computed in `dashboard-v1/refresh_stock_dashboard.py` → `compute_status()` (constants
+`CRIT, LOW, OVER = 7, 21, 90` at line 62; logic lines 71–78). Identical in
+`dashboard-v2/refresh_stock_dashboard.py`. Original reference:
+`scripts/dashboard_server.py compute_status()`.
 
-| Status | Condition (days remaining) | Source |
+| Status | Condition (days remaining) | Live source |
 |---|---|---|
-| **CRITICAL** | `days <= 7` (`CRIT`) | dashboard_server.py:101,122 |
-| **LOW** | `8 ≤ days ≤ 21` (`LOW`) | dashboard_server.py:102 |
-| **HEALTHY** | `22 ≤ days ≤ 90` (`OVER`) | dashboard_server.py:103 |
-| **OVERSTOCKED** | `days > 90` | dashboard_server.py:125 |
-| **NO DATA** | `avg_per_day == 0` (no qualifying velocity) | dashboard_server.py / D01 §5 |
+| **CRITICAL** | `days <= 7` (`CRIT`) | refresh_stock_dashboard.py:62,75 |
+| **LOW** | `8 ≤ days ≤ 21` (`LOW`) | refresh_stock_dashboard.py:62,76 |
+| **HEALTHY** | `22 ≤ days ≤ 90` (`OVER`) | refresh_stock_dashboard.py:62,77 |
+| **OVERSTOCKED** | `days > 90` | refresh_stock_dashboard.py:78 |
+| **NO DATA** | `avg_per_day == 0` (no qualifying velocity) | refresh_stock_dashboard.py:72 |
 
 **Days remaining** = `stock / avg_per_day`.
 
-**Velocity waterfall** (minimum 7 units before a window is trusted — D01/D02):
+**Velocity waterfall** (a window needs ≥ 7 units before it is trusted) —
+`compute_avg()` (lines 64–69):
 ```
-if sold_7d  >= 7:  avg = sold_7d  / 7
+if   sold_7d  >= 7: avg = sold_7d  / 7
 elif sold_14d >= 7: avg = sold_14d / 14
 elif sold_30d >= 7: avg = sold_30d / 30
-else:               avg = 0   → NO DATA
+else:               avg = 0    → NO DATA
 ```
-The 7-unit minimum prevents a single sale from distorting velocity (e.g. 1 sale → false OVERSTOCKED).
+The 7-unit minimum stops a single sale from distorting velocity (e.g. 1 sale → false
+OVERSTOCKED).
 
 ---
 
-## Out-of-Stock Rules
+## Out-of-Stock Rules (Remap — Dashboard V2)
 
-| Rule | Value | Source |
+| Rule | Value | Live source |
 |---|---|---|
-| Out-of-stock threshold | `stock <= 5` | remap_server.py:86 (`OUT_OF_STOCK_THRESHOLD = 5`) |
+| Out-of-stock threshold | `stock <= 5` | dashboard-v2/refresh_stock_dashboard.py:58 (`OOS_THRESHOLD`) |
+| Minimum alternative stock | `stock > 10` | dashboard-v2/refresh_stock_dashboard.py:59 (`MIN_ALT_STOCK`) |
+| Remap locations | `UK, US, Germany` (not ALL) | dashboard-v2/refresh_stock_dashboard.py:56 (`REMAP_LOCATIONS`) |
 
-A SKU at stock ≤ 5 with no sales history (NO DATA) is treated as an out-of-stock risk.
-
----
-
-## Remap Eligibility Rules
-
-Enforced in `remap_server.py` `REMAP_QUERY` (OOS CTE ~line 188–223) and on the dashboard
-remap button.
-
-**Eligible for remap:**
-- `dashboard_status = CRITICAL` (days ≤ 7, including zero stock with sales).
-- `dashboard_status = NO DATA` **and** `stock <= 5`.
-
-**NOT eligible:** LOW, HEALTHY, OVERSTOCKED, and NO DATA with stock > 5.
-(LOW was explicitly excluded — business decision D04/D05: remap is a CRITICAL-only response.)
+Both thresholds are passed into `sql/dashboard_queries.sql` `remap_dataset` as
+`%(oos)s` / `%(min_alt)s`. Original reference: `scripts/remap_server.py`
+(`OUT_OF_STOCK_THRESHOLD = 5`, `MIN_ALT_STOCK = 10`).
 
 ---
 
-## Alternative SKU Rules
+## Remap Eligibility & Alternative Rules
 
-| Rule | Value | Source |
+A SKU is eligible for a remap suggestion when its stock is **≤ 5** in that location. A
+suggested alternative must:
+- have stock **> 10** in the **same location**, and
+- belong to the **same portfolio holder** (hard rule — a SQL join, not a soft filter;
+  cross-holder remap is prohibited), and
+- match the product structure per the ladder below.
+
+If no qualifying alternative exists → `remap_status = NO_ALTERNATIVE` (never fall back to
+another holder's product). Otherwise `remap_status = REMAP_AVAILABLE`.
+
+Source: `dashboard-v2/sql/dashboard_queries.sql` `remap_dataset` (`remap_status` ~line
+311); original reference `scripts/remap_server.py REMAP_QUERY`.
+
+---
+
+## Remap Suggestion Ladder (P0 → P1 → P2 → P3)
+
+The suggestion is chosen by `COALESCE(P0, P1, P2, P3)` in
+`dashboard-v2/sql/dashboard_queries.sql` `remap_dataset`.
+
+| Priority | Rule | Notes |
 |---|---|---|
-| Minimum alternative stock | `stock > 10` | remap_server.py:87 (`MIN_ALT_STOCK = 10`) |
+| **P0** | Colour-code SKU matcher: same base signature (strip the colour suffix per `+`-segment), same parts count, same holder, stock > 10 | **Primary path — needs no `parent_sku`** (remap_dataset ~line 261) |
+| **P1** | Same `parent_sku` base + same parts count | parent_sku tier (~line 279) |
+| **P2** | Same parts count, different base | parent_sku tier |
+| **P3** | Any same-holder sibling with stock > 10 | last-resort fallback |
 
-A sibling must have more than 10 units in the **same location** to be suggested.
-
----
-
-## Holder Rules
-
-**Same-holder remap only** (D09 — hard rule, enforced as a SQL JOIN, not a soft filter):
-- The suggested SKU **must** belong to the same portfolio holder as the OOS SKU.
-- Cross-holder remap is **prohibited** — each holder manages only their own portfolio.
-- If no same-holder sibling with stock > 10 exists → `NO_ALTERNATIVE` (do not fall back
-  to another holder's product).
-
-Source: remap_server.py siblings CTE (same-holder JOIN); D09 §2 Change 1, §8.
+`parts = number of "+" segments in the SKU`. In the current data `parent_sku` coverage is
+sparse, so **P0 carries the suggestions**; P1/P2/P3 are retained for completeness and
+future data. Example: `PLTEBC+WCWYBM` (parts=2) → a parts=2 alternative, never a parts=3
+combo.
 
 ---
 
-## Variant Matching Rules (Parts-Count Priority)
+## Product Title Rules (location-aware)
 
-`parts = number of "+" segments in the SKU`; `base_sku = first segment`.
-Suggestion is chosen by COALESCE(P1 → P2 → P3) — D09 §2 Change 2.
-
-| Priority | Rule | Meaning |
-|---|---|---|
-| **P1** | Same `base_sku` **and** same parts count | Same product, different colour — best match |
-| **P2** | Different `base_sku`, same parts count | Same bundle structure, different product |
-| **P3** | Any sibling with `stock > 10` | Last-resort fallback |
-
-If P1 resolves to the OOS SKU itself, it is excluded and selection falls to P2 (D09 FAILURE-01).
-Example: `PLTEBC+WCWYBM` (parts=2) → `PLTEBS+WCWYBB` (parts=2), **not** a parts=3 combo.
-
----
-
-## Parent SKU Selection Rules
-
-When a SKU appears in multiple Amazon families, the family is chosen by a score tuple in
-`db_sync.py` `sync_amazon_variants()` (SITE_PRIORITY at line 635). **Lower score wins.**
+Resolved per marketplace with fallback (`get_title()` in
+`dashboard-v1/refresh_stock_dashboard.py` lines 92–100; encoded in SQL for V2's
+`remap_dataset`):
 
 ```
-score = (site_rank, -same_parts_single_unit_count, has_color)   # + has_parent in D09
+UK / ALL  → uk , us , de , global
+US        → us , uk , de , global
+Germany   → de , uk , us , global
 ```
-
-1. **Site rank** — `{UK: 0, US: 1, Germany: 2, Ireland: 9, other: 5}` (db_sync.py:635,638).
-   UK always beats Ireland — prevents Ireland listings contaminating UK groupings.
-2. **Family size** — family with the most same-parts single-unit siblings wins.
-3. **Multi-pack exclusion** — SKUs matching `\d+PK` (2PK, 3PK, 5PK …) are excluded from the
-   family-size count (db_sync.py:641–656), so bundle families don't win unfairly.
-   *Note:* multi-packs are excluded from **family-size scoring only** — a multi-pack can
-   still be suggested as a sibling if it is the best same-parts option (D09 DECISION-03).
-4. **Has color** — tiebreaker (row with colour data wins).
-5. **Non-NULL parent preferred** — `has_parent` favours rows that actually have a parent_sku (D09 Change 8).
+- A missing site-specific title degrades **display only** and **never** drops a SKU from
+  the counts (counts come from the base dataset, not the title).
+- Titles come from `listing_data`; site values are matched as `UK` / `US` / `Germany`.
 
 ---
 
-## Product Title Rules
+## Portfolio Holder & `assigned_user` Rules
 
-Localization with fallback (D05 — master + display two-table pattern):
-```
-display_title = ebay_product_titles.title   (site-specific: UK / US / Germany)
-              = ebay_products.title          (global best title, if no site title)
-```
-- For marketplace = ALL → global title only (no site filter).
-- **Count integrity invariant:** counts always come from the master `ebay_products`;
-  a missing site-specific title degrades display only and **never** drops a SKU from counts.
-- Site values are matched exactly as `'UK' / 'Germany' / 'US'` (not ISO `'DE'`) — D05 GAP-02.
-
----
-
-## PostgreSQL / Data-Source Rules
-
-- **PostgreSQL `stock_level` is the serving layer** — all web reads (dashboard, remap,
-  product detail) come from PostgreSQL only (D03 DECISION-01).
-- **Direct MySQL reads are allowed only in `db_sync.py`** sync functions. The web layer
-  must never import a MySQL driver or connect to MySQL.
-- **effective_sku** = `mapped_sku` if present, else original `sku` (fallback). Implemented
-  as two indexed queries, not COALESCE, to preserve MySQL index use (D07/D08).
+- **Holder** = `order_transaction.user_name` (== `analytics.ph_segment.user_name`).
+  Null/empty is excluded, so there is no "Unassigned" holder.
+- **Display label / file name** may be normalized (`norm_holder`, `NAME_MAP`) for the
+  dashboard heading and the `<name>_stock_dashboard.html` filename **only**.
+- **`ph_task.assigned_user` must be the EXACT raw `user_name`** — character-for-character,
+  no `NAME_MAP`, no `norm_holder`, no casing/space/bracket change
+  (`upload_stock_dashboards.py`; see [PSLD assigned_user memory]).
+- Each holder is sent replacements only from their **own** portfolio.
 
 ---
 
-## Cache Rules
+## Data-Source Rules
 
-- **sessionStorage TTL = 25 minutes** (hard expiry) on both dashboard and remap
-  (dashboard_server.py:886, remap_server.py:1161). Aligned to the 20-min sync cycle as a
-  safety margin.
-- **Stale detection uses real `synced_at`** — APIs return `MAX(synced_at)` from
-  `dashboard_cache`, never `datetime.utcnow()`. The browser compares server sync time vs
-  its cached sync time; if the server is newer, it silently re-fetches (D07/D08).
-- **F5 / reload** clears sessionStorage (forces fresh fetch); link/back navigation restores it.
+- **Company PostgreSQL `order_management_copy` is the only source** — read directly via
+  `psycopg2`. No MySQL, no local database, no MCP in production.
+- The browser never connects to a database; it reads the embedded `EMBEDDED_DASHBOARD_DATA`.
+- **Inclusion rule:** a SKU appears only if it has `stock ∩ portfolio-holder ∩ active
+  Amazon listing`.
 
 ---
 
 ## Governance Rule
 
-**Thresholds are currently duplicated. If any business threshold changes, update ALL of:**
+**If any business threshold changes, update ALL of these locations:**
 
 | Threshold | Locations to update |
 |---|---|
-| Days CRITICAL / LOW / OVERSTOCKED (7 / 21 / 90) | `config/stock_dashboard.yaml`; `dashboard_server.py` (`CRIT/LOW/OVER`, `compute_status`); `remap_server.py` `REMAP_QUERY` SQL (CASE thresholds ~lines 146–165) |
-| `OUT_OF_STOCK_THRESHOLD = 5` | `remap_server.py:86` (and any dashboard remap-eligibility check) |
-| `MIN_ALT_STOCK = 10` | `remap_server.py:87` and the siblings CTE |
-| `SITE_PRIORITY` | `db_sync.py:635` |
-| sessionStorage TTL (25 min) | `dashboard_server.py:886`, `remap_server.py:1161` |
+| Days CRITICAL / LOW / OVERSTOCKED (7 / 21 / 90) | `dashboard-v1/refresh_stock_dashboard.py` (`CRIT/LOW/OVER`, `compute_status`); `dashboard-v2/refresh_stock_dashboard.py` (same); `dashboard-v2/sql/dashboard_queries.sql` `remap_dataset` CASE thresholds; reference `scripts/dashboard_server.py` + `scripts/remap_server.py` |
+| Out-of-stock `= 5` | `dashboard-v2/refresh_stock_dashboard.py:58` (`OOS_THRESHOLD`); reference `scripts/remap_server.py` |
+| Minimum alternative `> 10` | `dashboard-v2/refresh_stock_dashboard.py:59` (`MIN_ALT_STOCK`) and the `remap_dataset` CTEs; reference `scripts/remap_server.py` |
+| Velocity waterfall (7/14/30, ≥7 units) | `refresh_stock_dashboard.py compute_avg()` (both v1 and v2) |
+| Title chain | `get_title()` (v1) and `remap_dataset` title CASE (v2) |
 
-> **Known governance gap (D04, unresolved):** day thresholds live in both Python and SQL.
-> A future improvement is to source them from `stock_dashboard.yaml` in one place and have
-> both the dashboard and the remap query read from it. Until then, this table is the
-> mandatory checklist for any threshold change.
+> **Known governance gap:** the day thresholds live in both Python (`refresh_*`) and SQL
+> (`remap_dataset`). A future improvement is to source them from one place. Until then,
+> this table is the mandatory checklist for any threshold change.
+
+[PSLD assigned_user memory]: memory note — `ph_task.assigned_user` = raw DB `user_name`.

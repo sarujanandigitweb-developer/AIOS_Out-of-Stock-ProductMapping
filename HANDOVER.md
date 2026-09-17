@@ -1,171 +1,102 @@
-# HANDOVER — LEDs One Stock & Remap (OSPM)
+# HANDOVER — Portfolio Stock Level Dashboard (PSLD)
 
 > For the next developer. Read [START-HERE.md](START-HERE.md) and
-> [BUSINESS_RULES.md](BUSINESS_RULES.md) first; this file covers status, open gaps,
-> risks, ownership, and what to do next.
+> [BUSINESS_RULES.md](BUSINESS_RULES.md) first; this file covers current status, what
+> lives where, known gaps, risks, and next steps.
 
 ---
 
-## Current Project Status
+## Current status
 
-- **Implementation: ~98% complete.** All eleven deliverables (D01–D11) are done and the
-  app is deployed (Flask on port 8080 via Cloudflare tunnel; sync via OpenClaw cron).
-- **Completed phases:** D01 → D11.
-- **Open items** are deferred-by-design gaps, source-data quality issues, and
-  organization/evidence tasks — none block operation.
-
----
-
-## Major Features Completed
-
-| Day | Feature |
-|---|---|
-| D01 | Stabilisation — correct source tables (SKU count 42,505 → ~3,588), MySQL holder mapping, cron/systemd migration |
-| D02 | Remap engine v1 — `amazon_variants`, multi-CTE remap query, dedup to one row per `mapped_sku` |
-| D03 | Product detail card — extended `ebay_products` (12 cols), bullet points + sub-images, PostgreSQL-only reads |
-| D04 | Remap correctness — status-based sectioning, INNER→LEFT JOIN (no CRITICAL SKU dropped), LOW excluded |
-| D05 | Title localisation (master + display two-table), sticky columns, holder URL pre-selection |
-| D06 | Performance — Cloudflare 4 min → ~1.3 s: gzip, connection pool, composite index, sessionStorage, progressive render |
-| D07 | Reliability — real `synced_at` stale detection, F5 fresh fetch, sync resequencing, NULL-`mapped_sku` investigation |
-| D08 | Data integrity — NULL-`mapped_sku` fallback complete, two-query split (titles + variants), full file verification |
-| D09 | Remap logic — same-holder rule, parts-count priority (P1/P2/P3), parent-SKU scoring, multi-pack exclusion, UI polish, README |
-| D10 | Remap data-quality investigation — title site-priority (UK-first), Ireland ghost-row exclusion, `PARTITION BY` index fix; 2 upstream MySQL `parent_sku` items raised |
-| D11 | P0 colour-based remap (base-signature match, no `parent_sku` needed), `product_detail` reads `dashboard_cache`, amazon-only sync filters (18 eBay SKUs removed) |
+- **Dashboard V1 — LIVE.** Refreshes hourly via cron (`dashboard-v1/run_hourly.sh`),
+  generates the common dashboard + one dashboard per Portfolio Holder (~30), and UPSERTs
+  all of them into `tech_team_outputs.ph_task`. Recent runs complete in ~40–60 s with
+  `failed=0`.
+- **Dashboard V2 — built & validated, manual.** Same stock dashboard **plus Remap +
+  Product Detail**. It is refreshed by hand, is **not** on cron, and does **not** upload
+  to `ph_task` (deferred by design). Its data is only as fresh as the last manual run.
+- **`scripts/` (original OSPM Flask app) — not deployed.** Kept as the authoritative
+  reference for the business logic that V1/V2 reproduce.
 
 ---
 
-## Remaining Known Gaps
+## What lives where
 
-Extracted from D01–D09 evidence records.
-
-### High Priority
-- **Upstream MySQL `parent_sku` data quality (D10 GAP-01/02/03).** Three SKUs need the
-  product manager to fix the MySQL source: `CRSF100BC+PLTDBC` (wrong family
-  GG-OFAM-RBIO → should be CRSF100+PLOT), `PLTSBC+ICST64E27` (only an Ireland listing,
-  no UK family), `PLWEBM+PHNW1RBM` (wrong family). Code mitigates via P0 colour matching
-  but cannot fix wrong source groupings. **Action: operations/PM data-entry, not code.**
-- **D11 evidence reconcile (D11 §3 Change 6).** The base-match colour-strip title
-  fallback is implemented in `remap_server.py product_detail()` (~lines 620-664), **not**
-  in `db_sync.py get_title()` as the D11 draft stated. `get_title()` is the plain
-  UK→US→DE→global chain (db_sync.py:958). No code change needed — this is a documentation
-  reconciliation already annotated in the D11 record. If a sync-time base-match is ever
-  wanted, it does not currently exist.
-- **ph_mapping last-write-wins (D08 GAP-03).** `ph_mapping` uses `mapped_sku` as PRIMARY
-  KEY; if the same SKU maps to multiple holders, `ON CONFLICT DO UPDATE` silently overwrites
-  → possible **wrong holder assignment**, which directly affects same-holder remap correctness.
-- **MySQL `parent_sku` data quality (D09 GAP-02).** Some products are grouped into the wrong
-  family in the MySQL source (different shapes share a `parent_sku`; Ireland vs UK differ).
-  Mitigated by the P1 same-base_sku match, but the source data is still wrong.
-
-### Medium Priority
-- **`ebay_products` sync still slow / variable (D08 GAP-01, 80–165 s).** Window function on
-  45k+ NULL-`mapped_sku` rows has no index; consider a composite index or pre-filter subquery.
-- **Location-specific `parent_sku` not implemented (D09 GAP-01).** One global `parent_sku` per
-  SKU (UK wins); US/Germany remap may borrow UK families. Requires a `location` column on
-  `amazon_variants` — see Deferred Improvements.
-
-### Low Priority
-- **89,124 unmapped Amazon rows (D02 GAP-02).** No `mapped_sku` in MySQL → cannot participate
-  in remap. Operations data-entry task, not code.
-- **`remap_suggestions()` extra DB round-trip (D08 GAP-05).** Opens a second connection for
-  `MAX(synced_at)`; could fold into the main query. Minor (remap is low-frequency).
-- **`'Germany'` vs `'DE'` site values (D05 GAP-02).** Sync matches `'Germany'` exactly; if the
-  source switches to ISO codes, German title sync silently fails (counts unaffected).
-- **Parts P3 fallback (D09 GAP-03).** Products with no same-type sibling fall to any sibling.
-  Documented as **correct** given the data — not a bug.
-
----
-
-## Deferred Improvements (intentionally postponed)
-
-- **Location-specific `parent_sku`** — schema change to `amazon_variants` + re-sync
-  (D09 DECISION-04). Accepted that US/Germany may use UK `parent_sku` for now.
-- **Source data-quality fixes** — wrong `parent_sku` groupings and unmapped rows are
-  upstream MySQL issues; code mitigates but cannot fully fix them.
-- **Threshold externalisation** — move day thresholds out of duplicated Python/SQL into
-  `stock_dashboard.yaml` as the single source (D04 governance gap).
-- **Scroll restoration on back-navigation (D06/D09 GAP-04)** — **RESOLVED this session**
-  (saved `#content.scrollTop` in `_saveRemapState`, restored after render in `remap_server.py`).
-  *Status: implemented in the working tree; commit pending.* No longer a deferred item.
-
----
-
-## Known Technical Risks
-
-- **Threshold drift** — day thresholds duplicated in Python and SQL; changing one place
-  silently diverges the dashboard from the remap query. Mitigation: BUSINESS_RULES.md
-  Governance table is the mandatory change checklist.
-- **Wrong holder assignment** — see ph_mapping GAP above; can produce a same-holder remap
-  that is actually cross-holder if the mapping overwrote incorrectly.
-- **Sync time variability** — `ebay_products` ranged 87 s → 165 s on identical data due to
-  MySQL server load (D08); monitor with `SHOW PROCESSLIST` if total sync exceeds ~300 s.
-- **Cloudflare free-tunnel throughput (~1.5 Mbps)** — payloads must stay gzipped and small;
-  do not reintroduce background-loading of all marketplaces (D06).
-- **Schema-change deploys** — adding columns requires `DROP TABLE` + full re-sync, or INSERTs
-  fail on column-count mismatch (D03 FAILURE-01, D06 FAILURE-04).
-- **No automated tests** — verification is manual SQL; regressions in the velocity waterfall,
-  dedup, or remap scoring would not be caught automatically.
-
----
-
-## Reviewer Ownership
-
-| Area | Reviewer | Scope |
+| Path | Role | Live? |
 |---|---|---|
-| **Technical Reviewer** | Sync architecture & PostgreSQL logic | `db_sync.py`, table schemas, indexes, two-query split, sync sequencing |
-| **Business Reviewer** | Remap business rules | thresholds, same-holder rule, parts priority, parent-SKU scoring (BUSINESS_RULES.md) |
-| **Queryability Reviewer** | Documentation completeness | README, START-HERE, BUSINESS_RULES, HANDOVER, evidence inventory |
-| **Coordinator** | Overall delivery | gap triage, deploy sign-off, AIOS asset promotion |
+| `dashboard-v1/` | stock dashboard: refresh + per-holder + hourly `ph_task` upload | ★ yes |
+| `dashboard-v2/` | stock + Remap + Product Detail; manual refresh | built, manual |
+| `scripts/` | original Flask reference implementation (rules source of truth) | no |
+| `docs/evidence/` (D01–D11) | dated OSPM decision records | archival |
+| `daily_works_logs/` (D01–D04) | dated PSLD daily records | archival |
+| `config/`, `data/`, `deploy/` | LEGACY OSPM assets (YAML, Excel, systemd) | not used |
+| root `dashboard.html`, `stock_dashboard.html` | old standalone exports (Jul 2026) | superseded |
+| `dashboard-v2 remap one option/` | superseded experiment | not used |
 
 ---
 
-## Evidence Inventory
+## Known gaps & risks
 
-Day-wise records — store in `docs/evidence/` (commit pending if not yet present):
+### Operational
+- **V2 is stale unless run manually.** No scheduler and no `ph_task` link. If V2 needs to
+  stay current, add a wrapper + cron + a distinct `Dashboard-V2` `task_id`
+  (see [DEPLOYMENT.md § 3](DEPLOYMENT.md)).
+- **Threshold duplication.** Day thresholds (7/21/90) exist in both Python (`refresh_*`)
+  and SQL (`remap_dataset`). Changing one place silently diverges the two — the
+  [BUSINESS_RULES governance table](BUSINESS_RULES.md#governance-rule) is the mandatory
+  checklist.
+- **DB connection timeouts.** The shared PostgreSQL host occasionally times out; a failed
+  run leaves the previous good dashboards in place and the next hour recovers. Watch for
+  connection-pool exhaustion on the server side.
 
-| Day | File | Status |
-|---|---|---|
-| D01 | `2026-05-27__sarujanan__ospm__REQ-01-D01.md` | COMPLETE |
-| D02 | `2026-05-28__sarujanan__ospm__REQ-01-D02.md` | COMPLETE |
-| D03 | `2026-05-29__sarujanan__ospm__REQ-01-D03.md` | COMPLETE |
-| D04 | `2026-06-01__sarujanan__ospm__REQ-01-D04.md` | COMPLETE |
-| D05 | `2026-06-02__sarujanan__ospm__REQ-01-D05.md` | COMPLETE |
-| D06 | `2026-06-03__sarujanan__ospm__REQ-01-D06.md` | COMPLETE |
-| D07 | `2026-06-04__sarujanan__ospm__REQ-01-D07.md` | IN_PROGRESS (closed by D08) |
-| D08 | `2026-06-05__sarujanan__ospm__REQ-01-D08.md` | COMPLETE |
-| D09 | `2026-06-08__sarujanan__ospm__REQ-01-D09.md` | COMPLETE |
-| D10 | `2026-06-09__sarujanan__ospm__REQ-01-D10.md` | COMPLETE |
-| D11 | `2026-06-10__sarujanan__ospm__REQ-01-D11.md` | COMPLETE |
+### Data quality (upstream, not code)
+- **`parent_sku` coverage is sparse**, so the Remap P1/P2/P3 tiers rarely fire; **P0
+  (colour matcher) carries the suggestions.** New `parent_sku` / `selected_variations` /
+  `listing_url` columns were added to `listing_data` — their coverage has **not** been
+  audited yet.
+- **Equal-length title tiebreak (~0.6–1%).** The title selection has no final tiebreaker
+  when two candidates are equal length; a `, ref_id ASC` tiebreaker was proposed but not
+  applied.
 
----
-
-## Recommended Next Steps (max 5)
-
-1. **Commit the evidence** — add `docs/evidence/D01–D09` so the decision trail is
-   version-controlled (currently the largest organization gap).
-2. **Resolve the ph_mapping holder-conflict risk** — decide holder precedence and replace
-   silent last-write-wins (highest correctness risk).
-3. **Add automated tests** — cover the velocity waterfall, dedup, and remap P1/P2/P3 scoring
-   to replace manual verification.
-4. **Externalise thresholds** — move day thresholds to `stock_dashboard.yaml`, read by both
-   dashboard and remap, removing the drift risk.
-5. **Promote AIOS candidate assets** — extract the two-query split and sessionStorage
-   server-synced cache patterns into a reusable `docs/patterns/` library.
+### Engineering
+- **No automated tests.** Verification is manual/SQL. Priority targets: velocity waterfall,
+  status tiers, the Remap P0 matcher, and the `assigned_user` = raw-name rule
+  (see [tests/README.md](tests/README.md)).
 
 ---
 
-## Queryability Validation
+## Known technical risks
 
-Can another developer or LLM, using this repo's docs, explain:
+- **Wrong `assigned_user` on upload** — must stay the exact raw `order_transaction.user_name`.
+  Any normalization here corrupts the `ph_task` mapping. Enforced in
+  `upload_stock_dashboards.py`; do not "clean up" that value.
+- **IDE re-saving the large HTML** — `stock_dashboard.html` is tens of MB; an editor left
+  open can re-save a stale copy over a fresh generation. Keep it closed during runs.
+- **Threshold drift** — see governance gap above.
+- **Single shared DB credential (`temp_user`)** — used by several projects; be mindful of
+  connection limits.
 
-| Question | Verdict | Source |
-|---|---|---|
-| What was built? | **PASS** | README §Overview, START-HERE |
-| Why it was built? | **PASS** | START-HERE §Project Overview |
-| How it works? | **PASS** | README §Architecture/§Sync/§Remap |
-| Business rules? | **PASS** | BUSINESS_RULES.md (single source) |
-| Remaining gaps? | **PASS** | HANDOVER §Remaining Known Gaps |
-| Next actions? | **PASS** | HANDOVER §Recommended Next Steps |
+---
 
-**Overall: PASS** — once `docs/evidence/` is committed (step 1), evidence-location and
-gap queryability are fully satisfied from the repo alone, with no verbal explanation needed.
+## Recommended next steps
+
+1. **Audit new `listing_data` columns** (`parent_sku`, `selected_variations`,
+   `listing_url`) and, if coverage is now good, verify whether the Remap P1/P2/P3 tiers
+   start contributing.
+2. **Decide V2's cadence** — either schedule it (wrapper + cron + `Dashboard-V2` task_id)
+   or document it as an on-demand build.
+3. **Apply the title tiebreaker** (`, ref_id ASC`) if the ~1% equal-length ambiguity
+   matters for the affected SKUs.
+4. **Add automated tests** for the velocity waterfall, status tiers, and the Remap P0
+   matcher.
+5. **Externalise the day thresholds** to one shared location read by both the Python
+   refresher and the SQL, removing the drift risk.
+
+---
+
+## Historical deliverables
+
+The original OSPM build was delivered across D01–D11 (27 May – 10 Jun 2026); the PSLD
+standalone/Remap work is recorded in `daily_works_logs/` (D01–D04, Jul 2026). Those dated
+records are archival evidence and are intentionally left unedited. See
+[CHANGELOG.md](CHANGELOG.md) for the milestone summary.
